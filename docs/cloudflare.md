@@ -1,6 +1,6 @@
 # Cloudflare Workers 部署
 
-本项目通过 OpenNext 部署完整 Next.js 服务到 Workers。账号 CRUD、登录和 Forge Agent 仍使用 PostgreSQL；Cloudflare D1 不兼容本项目的数据库约定。
+本项目通过 OpenNext 部署完整 Next.js 服务到 Workers。账号 CRUD、登录和 AideUI Agent 仍使用 PostgreSQL；Cloudflare D1 不兼容本项目的数据库约定。
 
 ## 构建和预览
 
@@ -27,12 +27,12 @@ pnpm preview:cloudflare
 
 ## 域名切换顺序
 
-正式域名为 `starter.forgeui.org`，已在 `wrangler.jsonc` 声明 Workers Custom Domain。根域名 `forgeui.org` 保留原网站。以下切换步骤已完成。
+正式域名为 `starter.forgeui.org`，已在 `wrangler.jsonc` 声明 Workers Custom Domain。根域名 `aideui.com` 保留原网站。以下切换步骤已完成。
 
-1. 在 Workers 临时域名验证登录、CRUD、刷新持久化、权限和 Forge Agent。
+1. 在 Workers 临时域名验证登录、CRUD、刷新持久化、权限和 AideUI Agent。
 2. 保存 GitHub Pages 设置及原 DNS 记录，给 Worker 添加该自定义域名，并替换原 GitHub CNAME。
 3. 验证 HTTPS、自定义域名、静态资源和深链刷新。
-4. 新站验证通过后禁用 `forge-ui/forge-starter` 的 GitHub Pages。
+4. 新站验证通过后禁用 `aideui/aideui-starter` 的 GitHub Pages。
 
 发布前在目标库执行 `pnpm db:migrate`。已有库会补上 `auth_sessions`，并把以后新用户的 `role_code` 默认值保持为 `readonly`；既有用户角色和业务数据保留。旧 local JWT 需重新登录。运行时不会再补回角色授权。空库首次使用显式 `pnpm db:seed`，升级现有库不必为了补表再初始化角色。
 

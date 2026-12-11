@@ -1,6 +1,6 @@
 # agent-panel
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-panel.tsx`；core **0.11.6**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-panel.tsx`；core **0.14.1**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AGENT_PANEL_WIDTH (value)
@@ -73,7 +73,7 @@ export type AgentSession = ConversationItem;
 
 ## 选型
 
-- 页面右侧的智能体面板（入口按钮、历史、新对话、消息区、输入框）→ `AgentPanel`；接模型运行时直接用 agent 包的 `ForgeAgent`
+- 页面右侧的智能体面板（入口按钮、历史、新对话、消息区、输入框）→ `AgentPanel`；接模型运行时直接用 agent 包的 `AideAgent`
 
 不要用：
 - 旧的抽屉式助手 → `AskAi` 只为兼容保留

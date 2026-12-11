@@ -18,7 +18,7 @@ const files = {
   [`lib/${id}/input.ts`]: 'import { z } from "zod";\n\nexport const inputSchema = z.object({ name: z.string().min(1).max(200) }).strict();\n',
   [`lib/${id}/service.ts`]: `export async function ${manifest.read.export}(): Promise<Array<{ id: string; name: string }>> {\n  throw new Error("${id}: 数据服务尚未实现，请先完成 PostgreSQL schema 与迁移");\n}\n`,
   [`app/api/${id}/route.ts`]: `import { requirePermission } from "@/lib/rbac/access";\nimport { jsonError, jsonOk } from "@/lib/auth/http";\nimport { ${manifest.read.export} } from "@/lib/${id}/service";\n\nexport async function GET() {\n  const auth = await requirePermission(${JSON.stringify(id)}, "read");\n  if (!auth.ok) return auth.response;\n  try {\n    return jsonOk({ rows: await ${manifest.read.export}() });\n  } catch {\n    return jsonError("数据服务尚未实现", 503);\n  }\n}\n`,
-  [`app/(app)/${id}/page.tsx`]: `import { PageTitleToolbar } from "@forge-ui-official/core";\n\nexport default function ModulePage() {\n  return (\n    <div className="space-y-5">\n      <PageTitleToolbar title={${JSON.stringify(label)}} />\n      <p className="text-fg-grey-700">模块骨架已登记，请先完成数据服务，再按页面角色接入列表、表单和保存回执。</p>\n    </div>\n  );\n}\n`,
+  [`app/(app)/${id}/page.tsx`]: `import { PageTitleToolbar } from "@aideui/core";\n\nexport default function ModulePage() {\n  return (\n    <div className="space-y-5">\n      <PageTitleToolbar title={${JSON.stringify(label)}} />\n      <p className="text-fg-grey-700">模块骨架已登记，请先完成数据服务，再按页面角色接入列表、表单和保存回执。</p>\n    </div>\n  );\n}\n`,
 };
 for (const path of Object.keys(files)) if (existsSync(resolve(root, path))) throw new Error(`拒绝覆盖已有文件：${path}`);
 for (const [path, content] of Object.entries(files)) {

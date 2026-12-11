@@ -83,7 +83,7 @@ review -> changes_requested -> in_progress
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Closest templates: `/templates/project-template/{overview,projects,members,files,invoices,clients}`; task list `/templates/task-board`, detail `/templates/project-template/tasks/[id]`
 - Shell: `AppLayout`

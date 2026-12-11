@@ -1,6 +1,6 @@
 # sidebar-menu
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/sidebar-menu.tsx`；core **0.11.6**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/sidebar-menu.tsx`；core **0.14.1**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SidebarMenu (value)
@@ -22,8 +22,8 @@
 | `accent` | 否 | `AccentColor \| undefined` |  |
 | `mode` | 否 | `SidebarMenuMode \| undefined` |  |
 | `bgMode` | 否 | `SidebarMenuBgMode \| undefined` |  |
-| `width` | 否 | `string \| undefined` | Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density. |
-| `railWidth` | 否 | `string \| undefined` | Minimized sidebar rail width. Accepts any CSS length; default keeps the Forge starter density. |
+| `width` | 否 | `string \| undefined` | Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density. |
+| `railWidth` | 否 | `string \| undefined` | Minimized sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density. |
 | `onMenuCollapse` | 否 | `(() => void) \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |

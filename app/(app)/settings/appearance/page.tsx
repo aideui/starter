@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Breadcrumbs, PageTitleToolbar, RadioWithLabel } from "@forge-ui-official/core";
+import { Breadcrumbs, PageTitleToolbar, RadioWithLabel } from "@aideui/core";
 import { siteConfig } from "@/config/site";
 import { THEME_CHANGE_EVENT, THEME_STORAGE_KEY, readThemePreference, saveThemePreference, type ThemePreference } from "@/lib/theme";
 

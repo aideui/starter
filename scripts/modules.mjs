@@ -82,7 +82,7 @@ export function generateModules(root) {
   const server = `${imports.join("\n")}\nexport { moduleDraftSchemas } from "./draft-schemas.generated";\n\nexport const moduleReaders = {\n${readers.join("\n")}\n};\nexport const moduleSpecializedTools = [\n${tools.join("\n")}\n];\n`;
   const draftSchemas = `${draftImports.join("\n")}\n\nexport const moduleDraftSchemas = {\n${drafts.join("\n")}\n};\n`;
   const icons = [...new Set(modules.map(module => module.menu.icon))];
-  const menu = `"use client";\n\nimport { ${icons.join(", ")} } from "@forge-ui-official/core/icons";\nexport const moduleIcons = { ${icons.join(", ")} };\n`;
+  const menu = `"use client";\n\nimport { ${icons.join(", ")} } from "@aideui/core/icons";\nexport const moduleIcons = { ${icons.join(", ")} };\n`;
   const fingerprint = moduleSourceFingerprint(root);
   return { "config/modules.generated.ts": catalog, "config/module-icons.generated.ts": menu, "lib/modules/server.generated.ts": server, "lib/modules/draft-schemas.generated.ts": draftSchemas, "lib/modules/build.generated.ts": `export const MODULE_SOURCE_BUILD_ID = ${JSON.stringify(fingerprint)};\n` };
 }

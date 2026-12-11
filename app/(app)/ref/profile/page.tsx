@@ -6,7 +6,7 @@
  */
 
 import { useMemo, useState } from "react";
-import { PenLinear } from "@forge-ui-official/core/icons";
+import { PenLinear } from "@aideui/core/icons";
 import {
   Avatar,
   Button,
@@ -17,7 +17,7 @@ import {
   TabBar,
   TabsContent,
   type ColumnDef,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

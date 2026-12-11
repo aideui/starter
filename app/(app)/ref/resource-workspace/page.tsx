@@ -6,7 +6,7 @@ import {
   FolderLinear,
   MagniferLinear,
   WidgetLinear,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import {
   Breadcrumbs,
   Button,
@@ -14,7 +14,7 @@ import {
   KebabMenu,
   PlusIcon,
   TextField,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { ResourceCard } from "@/components/resource-card";
 import {

@@ -71,7 +71,7 @@ scheduled -> cancelled
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Pipeline: card/kanban style with `TaskCard`/business cards, filters, and status columns
 - Lists: `FullWidthTable`, `Toolbar`, `StatusBadge`, `Pagination`

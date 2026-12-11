@@ -2,8 +2,8 @@
 
 import { Suspense, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Button, IconButton, StyledLink, TextField } from "@forge-ui-official/core";
-import { EyeLinear, EyeClosedLinear } from "@forge-ui-official/core/icons";
+import { Button, IconButton, StyledLink, TextField } from "@aideui/core";
+import { EyeLinear, EyeClosedLinear } from "@aideui/core/icons";
 
 function ResetPasswordForm() {
   const router = useRouter();

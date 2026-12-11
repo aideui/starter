@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button, TextField, Toggle } from "@forge-ui-official/core";
+import { Button, TextField, Toggle } from "@aideui/core";
 import { Modal } from "@/components/ui/modal";
 import { siteConfig } from "@/config/site";
 import { emitProfileUpdated } from "@/lib/auth/profile-events";

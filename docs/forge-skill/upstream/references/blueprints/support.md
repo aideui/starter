@@ -65,7 +65,7 @@ reopened -> assigned | pending
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Inbox: master-detail with `ListGroup` or `DataTable` plus detail panel
 - Conversation: `ContactItem`, `ChatBubble`, `ChatInputBar`

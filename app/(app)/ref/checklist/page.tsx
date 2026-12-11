@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * Checklist gallery — https://www.forgeui.org/cases/checklist
+ * Checklist gallery — https://aideui.com/cases/checklist
  */
 
-import { Checklist, ChecklistItem } from "@forge-ui-official/core";
+import { Checklist, ChecklistItem } from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

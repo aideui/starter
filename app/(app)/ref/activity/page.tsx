@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ButtonGroup, HistoryGrouped } from "@forge-ui-official/core";
+import { ButtonGroup, HistoryGrouped } from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

@@ -1,12 +1,12 @@
-# Forge layout grid
+# AideUI layout grid
 
-Read this before choosing page columns or adapting a page to a narrow viewport. APIs are exported from `@forge-ui-official/core`; see `/components/grid` and `/cases/grid` for runnable examples. Existing consumers need a Core version that actually exports Grid/GridItem; do not invent imports against an older installed package.
+Read this before choosing page columns or adapting a page to a narrow viewport. APIs are exported from `@aideui/core`; see `/components/grid` and `/cases/grid` for runnable examples. Existing consumers need a Core version that actually exports Grid/GridItem; do not invent imports against an older installed package.
 
 ## Template first
 
 First verify that the template fits the business task. For new page structures, read [page-design-dimensional](page-design-dimensional.md): basic forms, grouped forms, settings and read-only detail have distinct structures. The product rail below is scenario-specific, not a generic form default.
 
-Choose the closest Forge template and page role before choosing tracks. Inherit its fixed versus proportional columns, spacing density and wide-screen hierarchy. Record the source template and justify breakpoint changes with actual content-width evidence. Grid defaults are API defaults, not permission to replace template spacing.
+Choose the closest AideUI template and page role before choosing tracks. Inherit its fixed versus proportional columns, spacing density and wide-screen hierarchy. Record the source template and justify breakpoint changes with actual content-width evidence. Grid defaults are API defaults, not permission to replace template spacing.
 
 - Analytics uses four equal metric columns and an 8:4 chart/auxiliary split; its lower rows use three and two equal columns from lg.
 - Product creation uses a flexible main form plus a fixed 280px right rail, 12px outer gap and 8px field/card gaps.
@@ -36,7 +36,7 @@ Both components accept normal div attributes, className, style and ref and work 
 ## Composition
 
 ```tsx
-import { Grid, GridItem, StatCard } from "@forge-ui-official/core";
+import { Grid, GridItem, StatCard } from "@aideui/core";
 
 // Plain direct children auto-place into one cell each.
 <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap={16}>

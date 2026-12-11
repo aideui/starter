@@ -2,7 +2,7 @@
 
 import { siteConfig } from "@/config/site";
 import { useState } from "react";
-import { Button, StyledLink, TextField } from "@forge-ui-official/core";
+import { Button, StyledLink, TextField } from "@aideui/core";
 
 export default function ForgotPasswordPage() {
   const [login, setLogin] = useState("");

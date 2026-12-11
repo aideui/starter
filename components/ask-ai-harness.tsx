@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, type ThinkingRow } from "@forge-ui-official/core";
-import { ChoiceCard } from "@forge-ui-official/agent";
+import { Button, type ThinkingRow } from "@aideui/core";
+import { ChoiceCard } from "@aideui/agent";
 import { siteConfig } from "@/config/site";
 import type { AskAiHarnessRef, AskAiHarnessReply, AskAiHarnessState } from "@/lib/ask-ai";
 

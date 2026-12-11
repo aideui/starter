@@ -2,7 +2,7 @@
 
 /**
  * CRM person/customer detail — crm-template/customers/[id] (John Bushmill style)
- * https://www.forgeui.org/templates/crm-template/customers/john-bushmill
+ * https://aideui.com/templates/crm-template/customers/john-bushmill
  */
 
 import { useMemo, useState } from "react";
@@ -10,7 +10,7 @@ import {
   ChatRoundLinear,
   PenLinear,
   PhoneCallingLinear,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import {
   Avatar,
   Button,
@@ -20,7 +20,7 @@ import {
   TabBar,
   TabsContent,
   type ColumnDef,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

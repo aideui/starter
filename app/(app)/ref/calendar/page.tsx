@@ -2,7 +2,7 @@
 
 /**
  * Calendar — micellaneous-template/calendar
- * https://www.forgeui.org/templates/micellaneous-template/calendar
+ * https://aideui.com/templates/micellaneous-template/calendar
  */
 
 import { useState } from "react";
@@ -12,7 +12,7 @@ import {
   ButtonGroup,
   FullCalendar,
   SurfaceCard,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

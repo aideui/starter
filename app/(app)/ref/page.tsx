@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Breadcrumbs, StatusBadge } from "@forge-ui-official/core";
+import { Breadcrumbs, StatusBadge } from "@aideui/core";
 import { siteConfig } from "@/config/site";
 import { AskAiEntry } from "@/components/ask-ai-entry";
 import { REF_PAGES, refPath } from "@/lib/reference/catalog";

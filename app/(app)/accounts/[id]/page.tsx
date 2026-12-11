@@ -4,7 +4,7 @@ import { useSemanticPage } from "@/components/semantic-page";
 
 import { use, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CopyLinear, PenLinear, TrashBinMinimalisticLinear } from "@forge-ui-official/core/icons";
+import { CopyLinear, PenLinear, TrashBinMinimalisticLinear } from "@aideui/core/icons";
 import {
   Avatar,
   Breadcrumbs,
@@ -24,7 +24,7 @@ import {
   TabBar,
   TabsContent,
   type ColumnDef,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { siteConfig } from "@/config/site";
 import { useAccountsStore } from "@/components/accounts-store";
 import { AskAiEntry } from "@/components/ask-ai-entry";

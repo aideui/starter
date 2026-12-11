@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fetch a case example page source from a local Forge checkout or forge-ui/forge.
+// Fetch a case example page source from a local AideUI checkout or aideui/aideui.
 // Case pages at src/app/cases/<name>/page.tsx show real color × size × variant
 // matrices for a given component. Copy these patterns when unsure.
 //
@@ -13,13 +13,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const REPO = "forge-ui/forge";
+const REPO = "aideui/aideui";
 const BRANCH = "main";
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const LOCAL_ROOT = findLocalRoot();
 
 function findLocalRoot() {
   const candidates = [
+    process.env.AIDEUI_REPO_DIR,
     process.env.FORGE_REPO_DIR,
     path.resolve(SCRIPT_DIR, "../../.."),
     process.cwd(),
@@ -61,7 +62,7 @@ async function main() {
       console.log(`\n# ========================================================`);
       console.log(`# Case example: ${name.toLowerCase()}`);
       console.log(`# Source: ${rel}`);
-      console.log(`# Live: https://www.forgeui.org/cases/${name.toLowerCase()}/`);
+      console.log(`# Live: https://aideui.com/cases/${name.toLowerCase()}/`);
       console.log(`# ========================================================\n`);
       console.log(src);
     } catch (err) {

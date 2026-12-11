@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 import { ASK_AI_QUICK_ACTIONS, composeActionMessage } from "@/lib/ask-ai-quick-actions";
 
 /**
- * Agent kit gallery — https://www.forgeui.org/cases/agent
+ * Agent kit gallery — https://aideui.com/cases/agent
  */
 
 import { useState } from "react";
@@ -24,7 +24,7 @@ import {
   StreamingAnswer,
   ThinkingTrace,
   ToolChips,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { StreamingAnswerDemo } from "@/components/reference/streaming-answer-demo";
 import { REF_PAGES } from "@/lib/reference/catalog";

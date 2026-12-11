@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { AltArrowLeftLinear } from "@forge-ui-official/core/icons";
-import { Button, StatusBadge } from "@forge-ui-official/core";
+import { AltArrowLeftLinear } from "@aideui/core/icons";
+import { Button, StatusBadge } from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

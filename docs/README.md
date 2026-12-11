@@ -20,13 +20,13 @@
 | 选组件、对视觉 | [forge-components.md](forge-components.md) |
 | 页面做完，要按规范查 | [audit-checklist.md](audit-checklist.md) |
 | 看布局参考 | [reference-pages.md](reference-pages.md)，开发环境打开 `/ref/` |
-| 接 Forge Agent 的任务和确认 | [ask-ai-harness.md](ask-ai-harness.md)、[ask-ai-agent-components.md](ask-ai-agent-components.md) |
+| 接 AideUI Agent 的任务和确认 | [ask-ai-harness.md](ask-ai-harness.md)、[ask-ai-agent-components.md](ask-ai-agent-components.md) |
 | 让助手理解业务字段和动作 | [agent-semantic-foundation.md](agent-semantic-foundation.md) |
 | 部署到 Workers | [cloudflare.md](cloudflare.md) |
 
 ## Agent 先读什么
 
-通用规范唯一正文是主仓 [forge-skill](https://github.com/forge-ui/forge/tree/main/skills/forge-skill)。按 core 版本同步的本地副本与漂移检查见 [forge-skill/README.md](forge-skill/README.md)；本仓清单只维护 Starter 适配规则。
+通用规范唯一正文是主仓 [forge-skill](https://github.com/aideui/aideui/tree/main/skills/aideui-skill)。按 core 版本同步的本地副本与漂移检查见 [forge-skill/README.md](forge-skill/README.md)；本仓清单只维护 Starter 适配规则。
 
 先读仓库根目录的 [AGENTS.md](../AGENTS.md)。它点名的必读是：
 

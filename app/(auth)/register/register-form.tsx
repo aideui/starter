@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button, IconButton, StyledLink, TextField } from "@forge-ui-official/core";
-import { EyeLinear, EyeClosedLinear } from "@forge-ui-official/core/icons";
+import { Button, IconButton, StyledLink, TextField } from "@aideui/core";
+import { EyeLinear, EyeClosedLinear } from "@aideui/core/icons";
 import type { AuthMode } from "@/lib/auth/config";
 
 export function RegisterForm({ mode }: { mode: AuthMode }) {

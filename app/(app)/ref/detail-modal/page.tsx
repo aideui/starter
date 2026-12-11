@@ -6,7 +6,7 @@ import {
   DataTable,
   StatusBadge,
   type ColumnDef,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { Modal } from "@/components/ui/modal";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";

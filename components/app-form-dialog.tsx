@@ -4,7 +4,7 @@ import type { AgentFormFill } from "@/lib/agent/types";
 import { notifyLocalAppDone } from "@/lib/agent/local-result";
 
 import { useEffect, useState, useRef } from "react";
-import { Button, SelectOption, TextField } from "@forge-ui-official/core";
+import { Button, SelectOption, TextField } from "@aideui/core";
 import { Modal } from "@/components/ui/modal";
 import { toast } from "@/lib/toast";
 import { DEFAULT_APP_ID } from "@/config/apps";

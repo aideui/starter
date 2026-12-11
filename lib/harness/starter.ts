@@ -137,7 +137,7 @@ export function createStarterPorts(input: { userId: string; access: AccessContex
     } },
     context: { async resolve(question) {
       return [
-        "当前应用是 Forge Starter。新增账号立即调用 accounts_create 出预填小表单，未提供字段留空。查询、导航、填表、删除是不同动作，以当前用户请求为准。",
+        "当前应用是 AideUI Starter。新增账号立即调用 accounts_create 出预填小表单，未提供字段留空。查询、导航、填表、删除是不同动作，以当前用户请求为准。",
         "选择对象时：先查询；多个候选调用 ask_user 展示真实名称、编号或允许输入指定目标。列表浏览可直接给表格，不强迫逐条选择。",
         "先去页面只导航。accounts_open/models_open/accounts_filter/models_filter 是页面指令无需业务确认。打开账号详情必须调用accounts_open，读取账号信息用accounts_get。账号创建、修改和删除只准备草稿，经用户确认带入页面，再由页面保存。",
         "若用户在旧提案后提出新要求，旧提案已失效；不要自行恢复它。工具返回的已验证保存事实优先于旧草稿；如原请求还有导出、核对则继续。",

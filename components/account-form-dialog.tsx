@@ -5,7 +5,7 @@ import type { Receipt } from "@/lib/semantic/operations";
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button, SelectOption, TextArea, TextField } from "@forge-ui-official/core";
+import { Button, SelectOption, TextArea, TextField } from "@aideui/core";
 import { toast } from "@/lib/toast";
 import { Modal } from "@/components/ui/modal";
 import { siteConfig } from "@/config/site";

@@ -59,9 +59,9 @@ export function inspectSource(text, path) {
     } else if (bindings && ts.isNamespaceImport(bindings)) {
       imports.set(bindings.name.text, { module, namespace: true });
     }
-    if (LEGACY_ICONS.test(module)) add("V3-icon-entry", "error", statement, "Solar 图标只从 @forge-ui-official/core/icons 导入");
+    if (LEGACY_ICONS.test(module)) add("V3-icon-entry", "error", statement, "Solar 图标只从 @aideui/core/icons 导入");
     if (SECOND_UI.test(module)) add("C1-forbidden-ui-lib", "error", statement, "禁止引入第二 UI 库");
-    if (/^@forge-ui-official\/core\/(?:dist|src|components)\//.test(module)
+    if (/^@aideui\/core\/(?:dist|src|components)\//.test(module)
       || /^@\/components\/(?:ui\/)?status-text$/.test(module)) {
       add("C1-legacy-import", "error", statement, "禁止旧私有路径/StatusText 入口，使用 core 公开导出");
     }
@@ -83,18 +83,18 @@ export function inspectSource(text, path) {
       const attributes = node.attributes.properties.filter(ts.isJsxAttribute);
       const attribute = (name) => attributes.find((entry) => entry.name.getText(source) === name);
       const classes = literalParts(attribute("className")?.initializer ?? node).join(" ");
-      if (binding?.module === "@forge-ui-official/core/icons" && path.includes("config/menu")) {
+      if (binding?.module === "@aideui/core/icons" && path.includes("config/menu")) {
         if (!binding.name.endsWith("BoldDuotone")) add("M2-menu-icon-variant", "error", node, "侧栏菜单图标使用 BoldDuotone");
         const size = attribute("size")?.initializer;
         if (!size || !ts.isJsxExpression(size) || !size.expression || size.expression.getText(source) !== "20") {
           add("M2-menu-icon-size", "error", node, "侧栏菜单图标显式 size={20}");
         }
       }
-      if (binding?.module === "@forge-ui-official/core" && binding.name === "PageHeader"
+      if (binding?.module === "@aideui/core" && binding.name === "PageHeader"
         && path.includes("app/(app)/") && path.endsWith("page.tsx") && !reference(path)) {
         add("H6-pageheader-in-page", "warn", node, "实际使用 PageHeader；按主 Screen 与 AppLayout 壳上下文复核，不能仅凭 import 定罪");
       }
-      if (!reference(path) && binding?.module === "@forge-ui-official/core") {
+      if (!reference(path) && binding?.module === "@aideui/core") {
         if (binding.name === "Label" || binding.name === "StatusText"
           || (binding.name === "StatusBadge" && literalParts(attribute("variant")?.initializer ?? node).includes("solid"))) {
           add("V6-status-badge", "error", node, "语义状态用默认 soft StatusBadge；分类/角色用纯文字");

@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { CloseIcon } from "@forge-ui-official/core";
+import { CloseIcon } from "@aideui/core";
 
 /**
  * Starter overlay host. Reuse Core motion styles while keeping toasts and

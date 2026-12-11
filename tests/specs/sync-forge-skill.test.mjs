@@ -14,8 +14,8 @@ const fetcher = async (url) => {
   let value;
   if (url.includes("/commits/")) value = JSON.stringify({ sha: revision });
   else if (url.endsWith("/core/package.json")) value = JSON.stringify({ version: "0.4.7" });
-  else if (url.includes("/git/trees/")) value = JSON.stringify({ tree: Object.keys(contents).map((path) => ({ path: `skills/forge-skill/${path}`, type: "blob", mode: "100644" })) });
-  else value = contents[url.split("skills/forge-skill/")[1]];
+  else if (url.includes("/git/trees/")) value = JSON.stringify({ tree: Object.keys(contents).map((path) => ({ path: `skills/aideui-skill/${path}`, type: "blob", mode: "100644" })) });
+  else value = contents[url.split("skills/aideui-skill/")[1]];
   assert.notEqual(value, undefined, url);
   return new Response(value);
 };
@@ -23,7 +23,7 @@ const fetcher = async (url) => {
 async function fixture(context) {
   const root = await mkdtemp(join(tmpdir(), "forge-spec-test-"));
   context.after(() => rm(root, { recursive: true, force: true }));
-  await writeFile(join(root, "package.json"), JSON.stringify({ dependencies: { "@forge-ui-official/core": "0.4.7" } }));
+  await writeFile(join(root, "package.json"), JSON.stringify({ dependencies: { "@aideui/core": "0.4.7" } }));
   return root;
 }
 
@@ -31,9 +31,9 @@ test("local dependencies and newer core versions check snapshot integrity in dev
   for (const dependency of ["file:/tmp/core.tgz", "link:../core", "workspace:*", "0.6.0", "0.5.0", "0.4.10", "1.0.0"]) {
     const root = await fixture(context);
     await run({ root, fetcher, log() {} });
-    await writeFile(join(root, "package.json"), JSON.stringify({ dependencies: { "@forge-ui-official/core": dependency } }));
-    await mkdir(join(root, "node_modules/@forge-ui-official/core"), { recursive: true });
-    await writeFile(join(root, "node_modules/@forge-ui-official/core/package.json"), '{"version":"0.6.0"}');
+    await writeFile(join(root, "package.json"), JSON.stringify({ dependencies: { "@aideui/core": dependency } }));
+    await mkdir(join(root, "node_modules/@aideui/core"), { recursive: true });
+    await writeFile(join(root, "node_modules/@aideui/core/package.json"), '{"version":"0.6.0"}');
     const messages = [];
     const noNetwork = () => { throw new Error("development checks must stay local"); };
     await run({ root, check: true, fetcher: noNetwork, log: message => messages.push(message) });
@@ -48,16 +48,16 @@ test("local dependencies and newer core versions check snapshot integrity in dev
 
 test("development mode never hides missing snapshots or unsafe versions", async (context) => {
   const root = await fixture(context);
-  await mkdir(join(root, "node_modules/@forge-ui-official/core"), { recursive: true });
-  await writeFile(join(root, "node_modules/@forge-ui-official/core/package.json"), '{"version":"0.5.0"}');
-  await writeFile(join(root, "package.json"), '{"dependencies":{"@forge-ui-official/core":"workspace:*"}}');
+  await mkdir(join(root, "node_modules/@aideui/core"), { recursive: true });
+  await writeFile(join(root, "node_modules/@aideui/core/package.json"), '{"version":"0.5.0"}');
+  await writeFile(join(root, "package.json"), '{"dependencies":{"@aideui/core":"workspace:*"}}');
   await assert.rejects(run({ root, check: true, log() {} }), /缺少版本化规范副本/);
-  await writeFile(join(root, "node_modules/@forge-ui-official/core/package.json"), '{"version":"latest"}');
+  await writeFile(join(root, "node_modules/@aideui/core/package.json"), '{"version":"latest"}');
   await assert.rejects(run({ root, check: true, log() {} }), /精确 core 版本/);
-  await writeFile(join(root, "package.json"), '{"dependencies":{"@forge-ui-official/core":"0.4.7"}}');
+  await writeFile(join(root, "package.json"), '{"dependencies":{"@aideui/core":"0.4.7"}}');
   await run({ root, fetcher, log() {} });
   for (const dependency of ["0.4.6", "0.3.99", "^0.5.0", "latest"]) {
-    await writeFile(join(root, "package.json"), JSON.stringify({ dependencies: { "@forge-ui-official/core": dependency } }));
+    await writeFile(join(root, "package.json"), JSON.stringify({ dependencies: { "@aideui/core": dependency } }));
     await assert.rejects(run({ root, check: true, fetcher, log() {} }), /core 版本/);
   }
 });
@@ -101,7 +101,7 @@ test("core mismatch fails before snapshot writes", async (context) => {
 test("remote content drift fails even when local snapshot is intact", async (context) => {
   const root = await fixture(context);
   await run({ root, fetcher, log() {} });
-  const changed = async (url) => url.endsWith("/skills/forge-skill/SKILL.md") ? new Response("changed") : fetcher(url);
+  const changed = async (url) => url.endsWith("/skills/aideui-skill/SKILL.md") ? new Response("changed") : fetcher(url);
   await assert.rejects(run({ root, check: true, fetcher: changed, log() {} }), /上游通用规范漂移/);
 });
 
@@ -109,7 +109,7 @@ test("truncated and unsafe upstream trees cannot be synchronized", async (contex
   const root = await fixture(context);
   for (const tree of [
     { truncated: true, tree: [] },
-    { tree: [...Object.keys(contents), "../escape.md"].map((path) => ({ path: `skills/forge-skill/${path}`, type: "blob", mode: "100644" })) },
+    { tree: [...Object.keys(contents), "../escape.md"].map((path) => ({ path: `skills/aideui-skill/${path}`, type: "blob", mode: "100644" })) },
   ]) {
     const invalid = async (url) => url.includes("/git/trees/") ? new Response(JSON.stringify(tree)) : fetcher(url);
     await assert.rejects(run({ root, fetcher: invalid, log() {} }), /上游文件树不完整|不安全的规范路径/);
@@ -123,8 +123,8 @@ test("checkout sync records committed provenance and rejects dirty sources", asy
   await git("init");
   await mkdir(join(from, "core"));
   await writeFile(join(from, "core/package.json"), '{"version":"0.4.7"}');
-  await mkdir(join(from, "skills/forge-skill/references"), { recursive: true });
-  for (const [path, content] of Object.entries(contents)) await writeFile(join(from, "skills/forge-skill", path), content);
+  await mkdir(join(from, "skills/aideui-skill/references"), { recursive: true });
+  for (const [path, content] of Object.entries(contents)) await writeFile(join(from, "skills/aideui-skill", path), content);
   await git("add", "core", "skills");
   await git("-c", "user.name=Test", "-c", "user.email=test@example.test", "commit", "-m", "test: source");
   await run({ root, from, log() {} });
@@ -142,18 +142,18 @@ test("checkout sync records committed provenance and rejects dirty sources", asy
   }
   await assert.rejects(run({ root, check: true, fetcher: async () => new Response("denied", { status: 403 }), log() {} }), /HTTP 403/);
   await assert.rejects(run({ root, check: true, ref: "main", fetcher: async () => new Response("missing", { status: 404 }), log() {} }), /HTTP 404/);
-  await writeFile(join(from, "skills/forge-skill/SKILL.md"), "dirty");
+  await writeFile(join(from, "skills/aideui-skill/SKILL.md"), "dirty");
   await assert.rejects(run({ root, from, log() {} }), /未提交改动/);
-  await git("restore", "skills/forge-skill/SKILL.md");
-  await writeFile(join(from, "skills/forge-skill/untracked.md"), "untracked");
+  await git("restore", "skills/aideui-skill/SKILL.md");
+  await writeFile(join(from, "skills/aideui-skill/untracked.md"), "untracked");
   await assert.rejects(run({ root, from, log() {} }), /未提交改动/);
-  await rm(join(from, "skills/forge-skill/untracked.md"));
+  await rm(join(from, "skills/aideui-skill/untracked.md"));
   await writeFile(join(from, "core/package.json"), '{"version":"0.4.6"}');
   await git("add", "core/package.json");
   await git("-c", "user.name=Test", "-c", "user.email=test@example.test", "commit", "-m", "test: mismatched version");
   await assert.rejects(run({ root, from, log() {} }), /Starter 0.4.7 不同/);
   await run({ root, from, ref: manifest.revision, check: true, log() {} });
-  await git("rm", "skills/forge-skill/references/audit-checklist.md");
+  await git("rm", "skills/aideui-skill/references/audit-checklist.md");
   await writeFile(join(from, "core/package.json"), '{"version":"0.4.7"}');
   await git("add", "core/package.json");
   await git("-c", "user.name=Test", "-c", "user.email=test@example.test", "commit", "-m", "test: missing checklist");

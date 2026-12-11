@@ -7,8 +7,8 @@ import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Forge Starter",
-  description: "Forge 后台脚手架 — Next.js 16 + Tailwind v4 + @forge-ui-official/core",
+  title: "AideUI Starter",
+  description: "AideUI 后台脚手架 — Next.js 16 + Tailwind v4 + @aideui/core",
 };
 
 const fontVariables = {

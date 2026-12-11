@@ -1,4 +1,4 @@
-import type { AgentTask } from "@forge-ui-official/core";
+import type { AgentTask } from "@aideui/core";
 import type { RunStatus, RunTask } from "@/lib/harness/types";
 
 export type AskAiTask = Omit<RunTask, "interactionId">;

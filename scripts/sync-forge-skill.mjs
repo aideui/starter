@@ -7,9 +7,9 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const PREFIX = "skills/forge-skill/";
+const PREFIX = "skills/aideui-skill/";
 const REQUIRED = ["SKILL.md", "references/audit-checklist.md"];
-const REPOSITORY = "https://github.com/forge-ui/forge";
+const REPOSITORY = "https://github.com/aideui/aideui";
 const execute = promisify(execFile);
 class LocalSourceError extends Error {}
 
@@ -115,9 +115,9 @@ export async function fetchText(url, fetcher = fetch) {
 }
 
 export async function run({ root = ROOT, check = false, ref, from, fetcher = fetch, log = console.log } = {}) {
-  const dependency = (await json(join(root, "package.json"))).dependencies["@forge-ui-official/core"];
+  const dependency = (await json(join(root, "package.json"))).dependencies["@aideui/core"];
   const localDependency = /^(file:|link:|workspace:)/.test(dependency);
-  const version = localDependency ? (await json(join(root, "node_modules/@forge-ui-official/core/package.json"))).version : dependency;
+  const version = localDependency ? (await json(join(root, "node_modules/@aideui/core/package.json"))).version : dependency;
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error("规范同步要求精确 core 版本");
   const destination = join(root, "docs/forge-skill");
   let manifest;
@@ -142,7 +142,7 @@ export async function run({ root = ROOT, check = false, ref, from, fetcher = fet
   try {
     let commit;
     try {
-      commit = JSON.parse(await fetchText(`https://api.github.com/repos/forge-ui/forge/commits/${encodeURIComponent(lookupRef)}`, fetcher));
+      commit = JSON.parse(await fetchText(`https://api.github.com/repos/aideui/aideui/commits/${encodeURIComponent(lookupRef)}`, fetcher));
     } catch (error) {
       if (check && manifest?.sourceKind === "checkout" && lookupRef === manifest.revision
         && error instanceof HttpError && [404, 422].includes(error.status)) {
@@ -153,9 +153,9 @@ export async function run({ root = ROOT, check = false, ref, from, fetcher = fet
     }
     revision = commit.sha;
     if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error("上游返回非法 Git revision");
-    const core = JSON.parse(await fetchText(`https://raw.githubusercontent.com/forge-ui/forge/${revision}/core/package.json`, fetcher));
+    const core = JSON.parse(await fetchText(`https://raw.githubusercontent.com/aideui/aideui/${revision}/core/package.json`, fetcher));
     if (core.version !== version) throw new Error(`上游 core ${core.version} 与 Starter ${version} 不同，请用 --ref 指定匹配版本的提交`);
-    tree = JSON.parse(await fetchText(`https://api.github.com/repos/forge-ui/forge/git/trees/${revision}?recursive=1`, fetcher));
+    tree = JSON.parse(await fetchText(`https://api.github.com/repos/aideui/aideui/git/trees/${revision}?recursive=1`, fetcher));
     if (tree.truncated || !Array.isArray(tree.tree)) throw new Error("上游文件树不完整，停止同步");
     const paths = tree.tree.filter((entry) => entry.path.startsWith(PREFIX) && entry.type === "blob");
     if (!REQUIRED.every((path) => paths.some((entry) => entry.path === PREFIX + path))) {
@@ -165,7 +165,7 @@ export async function run({ root = ROOT, check = false, ref, from, fetcher = fet
     for (const entry of paths.sort((first, second) => first.path.localeCompare(second.path))) {
       const path = entry.path.slice(PREFIX.length);
       if (!safePath(path) || entry.mode === "120000") throw new Error(`不安全的规范路径：${path}`);
-      contents[path] = await fetchText(`https://raw.githubusercontent.com/forge-ui/forge/${revision}/${entry.path}`, fetcher);
+      contents[path] = await fetchText(`https://raw.githubusercontent.com/aideui/aideui/${revision}/${entry.path}`, fetcher);
     }
     const hashes = Object.fromEntries(Object.entries(contents).map(([path, content]) => [path, digest(content)]));
     if (check) {

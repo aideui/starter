@@ -2,9 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const repository = "forge-ui/forge";
+export const repository = "aideui/aideui";
 export const branch = "main";
-export const localRoot = [process.env.FORGE_REPO_DIR, path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."), process.cwd()].filter(Boolean).find(root => fs.existsSync(path.join(root, "src/app/templates"))) ?? null;
+export const localRoot = [process.env.AIDEUI_REPO_DIR, process.env.FORGE_REPO_DIR, path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.."), process.cwd()].filter(Boolean).find(root => fs.existsSync(path.join(root, "src/app/templates"))) ?? null;
 let remoteFiles;
 
 export function publicRoute(file, group) {

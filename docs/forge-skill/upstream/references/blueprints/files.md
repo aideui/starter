@@ -64,7 +64,7 @@ failed -> uploading (retry)
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - File list: `FullWidthTable`, `Toolbar`, `FileTypeIcon`, `KebabMenu`
 - Grid: `FileCard`

@@ -1,6 +1,6 @@
 # add-member
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/add-member.tsx`；core **0.11.6**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/add-member.tsx`；core **0.14.1**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AddMember (value)
@@ -12,7 +12,7 @@
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `members` | 是 | `AddMemberItem[]` |  |
-| `accent` | 否 | `AccentColor \| undefined` | Optional Forge theme; omitted preserves the original panel colors. |
+| `accent` | 否 | `AccentColor \| undefined` | Optional AideUI theme; omitted preserves the original panel colors. |
 | `selectedIds` | 否 | `string[] \| undefined` |  |
 | `defaultSelectedIds` | 否 | `string[] \| undefined` |  |
 | `onSelectionChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
@@ -48,7 +48,7 @@ export type AddMemberLabels = {
 ```ts
 export type AddMemberProps = {
   members: AddMemberItem[];
-  /** Optional Forge theme; omitted preserves the original panel colors. */
+  /** Optional AideUI theme; omitted preserves the original panel colors. */
   accent?: AccentColor;
   selectedIds?: string[];
   defaultSelectedIds?: string[];

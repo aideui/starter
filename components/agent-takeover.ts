@@ -1,4 +1,4 @@
-import { takeOverPage, type PageTakeover } from "@forge-ui-official/agent";
+import { takeOverPage, type PageTakeover } from "@aideui/agent";
 
 const FIELDS = "input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, select, [role=combobox]";
 const SUBMIT = /^(保存|创建|提交|确认|删除|确定)/;
@@ -26,7 +26,7 @@ async function showFilledForm(takeover: PageTakeover) {
 }
 
 /**
- * Runs a page action (navigate, fill a form) with Forge Agent's takeover: a pointer, a frame and the
+ * Runs a page action (navigate, fill a form) with AideUI Agent's takeover: a pointer, a frame and the
  * user's input held off, with 停止 to abort. The page is handed back once the form is ready to review.
  */
 export async function withPageTakeover<T>(label: string, work: () => Promise<T>, { onStop, form = false }: { onStop: () => void; form?: boolean }): Promise<T> {

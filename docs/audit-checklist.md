@@ -1,13 +1,13 @@
 # Forge 页面审计（Starter 适配）
 
-通用规范唯一正文：[forge-skill](https://github.com/forge-ui/forge/tree/main/skills/forge-skill)，通用编号清单为主仓 `skills/forge-skill/references/audit-checklist.md`；版本同步入口见 [forge-skill/README.md](forge-skill/README.md)，同步后读 `forge-skill/upstream/references/audit-checklist.md`。本文件仅维护 Starter 接线差异，不是第二份通用规范。
+通用规范唯一正文：[forge-skill](https://github.com/aideui/aideui/tree/main/skills/aideui-skill)，通用编号清单为主仓 `skills/forge-skill/references/audit-checklist.md`；版本同步入口见 [forge-skill/README.md](forge-skill/README.md)，同步后读 `forge-skill/upstream/references/audit-checklist.md`。本文件仅维护 Starter 接线差异，不是第二份通用规范。
 
 执行 `.agents/skills/forge-starter-audit/SKILL.md`：先定角色/主 Screen，再按 S 页面结构 → O 内容根 → N 区块外壳 → C 组件取证；通用清单与本地适配每条记录通过/违规/不适用及文件行号。缺失上游副本或无法打开主清单时不得声称完整审计通过。技术检查、规范审计、浏览器验收分别记录。
 
 ## 通用条目入口
 
 - **L8** 按所选 Screen 判定表格外壳：官方 ecommerce-2 的卡内 `DataTable` 合法；不得一刀切禁止包卡，也不得无依据新增卡壳。继承主模板的边框、圆角、内边距与密度。
-- **V3 / M2** Solar 统一从 `@forge-ui-official/core/icons` 导入；Starter 侧栏保持 `BoldDuotone`、`size={20}`。支持 `color` 和 `currentColor`（含 className 继承），不得沿用旧库的 className 禁法。
+- **V3 / M2** Solar 统一从 `@aideui/core/icons` 导入；Starter 侧栏保持 `BoldDuotone`、`size={20}`。支持 `color` 和 `currentColor`（含 className 继承），不得沿用旧库的 className 禁法。
 - **H6** 检查实际 JSX 与所选壳上下文，不能因注释或未使用 import 判违规；不能证明场景时列待复核。
 - **V7** h1 主标题不用 `text-fg-grey-300/400/500/600`；正文、label、caption 按主清单的语义层级审查，机械检查仅覆盖标题子集。
 - **C1 / C8** core 0.4.7 已导出 Modal、Drawer、ToastProvider/useToast。确认弹窗必须给 ConfirmationDialog 传 open 使用自带 AlertDialog（点遮罩不关闭）；套 Modal 或手写 `fixed inset-0` 遮罩判违规。
@@ -97,7 +97,7 @@
 - 2026-09-02：审计以 Forge 样式规范为准，不以「是否抄成 accounts」为准。页头合法形态见 H1（A 紧凑 / B PageTitleToolbar / C PageHeader title）。同一页只许一套，禁止与壳页头叠加。
 - 2026-08-25：mock 演示模块（无数据库）缺 `?create=1` 深链、创建成功后不自动开详情弹窗，均判"合理低配"（与 users/roles 先例一致）；接真实 API 的模块仍按 R4/F5 原文执行。
 - 2026-08-25：本审计只覆盖规范符合性，不覆盖功能正确性（NaN 边界、分页越界等逻辑 bug 属开发自测与 code review 范畴）。
-- 2026-09-02：Kit `@forge-ui-official/core@0.1.11` 已默认 soft。业务页状态列改回 `StatusBadge`；`StatusText` 弃用。权限/角色等类目仍用纯文本。
+- 2026-09-02：Kit `@aideui/core@0.1.11` 已默认 soft。业务页状态列改回 `StatusBadge`；`StatusText` 弃用。权限/角色等类目仍用纯文本。
 - 2026-09-12：轻详情对照 `/ref/detail-modal` + `Modal` + `?id=`（**暂无第二业务样板**，不要指向已删的 approvals）。
 - 2026-09-12（已被 manifest 生成机制取代，不再执行）：新菜单曾要求手改**菜单三处**（`APP_MODULE_IDS` + `APP_MODULE_META` + `MODULE_MENU`）；默认应用勾齐新 id；`rbac_menus` 只是目录。加完清 `forge-starter:app-registry`。侧栏再按登录角色 `:read` 过滤。
 - 2026-09-21：Ask AI 四条示范问题走 `POST /api/ask-ai`：有 `ASK_AI_LLM_API_KEY` 问模型，并带账号表快照；没密钥用本地规则。禁止请求体传 key。

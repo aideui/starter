@@ -23,9 +23,9 @@ import {
   type ChatInputBarSendContext,
   type AskAiRequest,
   type AskAiSessionItem,
-} from "@forge-ui-official/core";
-import { StarsLinear } from "@forge-ui-official/core/icons";
-import { AgentPanel } from "@forge-ui-official/agent";
+} from "@aideui/core";
+import { StarsLinear } from "@aideui/core/icons";
+import { AgentPanel } from "@aideui/agent";
 import { withPageTakeover } from "@/components/agent-takeover";
 import { shellForPath, siteConfig } from "@/config/site";
 import {
@@ -90,7 +90,7 @@ function turnId() {
 }
 
 
-/** The assistant is one Forge Agent panel per app shell; page headers only hold the button that opens it. */
+/** The assistant is one AideUI Agent panel per app shell; page headers only hold the button that opens it. */
 const AskAiOpenContext = createContext<{ open: boolean; setOpen: (open: boolean) => void }>({ open: false, setOpen: () => {} });
 
 export function AskAiProvider({ children }: { children: ReactNode }) {
@@ -701,7 +701,7 @@ export function AskAiProvider({ children }: { children: ReactNode }) {
       <AskAiFormStateProvider>
         <div data-accent={siteConfig.accent} className="contents">
           <AgentPanel
-            title="Forge Agent"
+            title="AideUI Agent"
             open={open}
             onOpenChange={setOpen}
             launcher={false}
@@ -779,13 +779,13 @@ export function AskAiProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Page header slot: the button that opens the Forge Agent panel. */
+/** Page header slot: the button that opens the AideUI Agent panel. */
 export function AskAiEntry({ className }: { className?: string }) {
   const { open, setOpen } = useContext(AskAiOpenContext);
   return (
     <button
       type="button"
-      aria-label="Forge Agent"
+      aria-label="AideUI Agent"
       aria-expanded={open}
       onClick={() => setOpen(!open)}
       data-accent={siteConfig.accent}
@@ -794,12 +794,12 @@ export function AskAiEntry({ className }: { className?: string }) {
       className={["inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border-[1.5px] border-transparent px-3 text-sm font-medium text-fg-black transition-shadow [background:linear-gradient(var(--color-background),var(--color-background))_padding-box,linear-gradient(120deg,var(--fg-blue-500),var(--fg-cyan-500),var(--fg-green-500))_border-box] hover:shadow-[0_4px_16px_-6px_var(--fg-cyan-500)] aria-expanded:shadow-[0_4px_16px_-6px_var(--fg-blue-500)] md:px-4", className].filter(Boolean).join(" ")}
     >
       <StarsLinear size={20} color="var(--fg-blue-500)" />
-      <span className="hidden whitespace-nowrap md:inline">Forge Agent</span>
+      <span className="hidden whitespace-nowrap md:inline">AideUI Agent</span>
     </button>
   );
 }
 
-/** A 紧凑页头右侧：Forge Agent + 主操作。 */
+/** A 紧凑页头右侧：AideUI Agent + 主操作。 */
 export function PageTitleActions({ children }: { children?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center gap-2">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, PlusIcon, SelectOption, TextField } from "@forge-ui-official/core";
+import { Button, PlusIcon, SelectOption, TextField } from "@aideui/core";
 import { Modal } from "@/components/ui/modal";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";

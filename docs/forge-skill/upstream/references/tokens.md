@@ -1,8 +1,10 @@
-# Forge Design Tokens — quick reference
+# AideUI Design Tokens — quick reference
 
-Snapshot of `@forge-ui-official/core/styles.css`. When picking a color, pick a semantic alias first (`accent`, `text-muted`, `border`); reach for raw primitives (`fg-violet-500`) only when none fit.
+Snapshot of `@aideui/core/styles.css`. When picking a color, pick a semantic alias first (`accent`, `text-muted`, `border`); reach for raw primitives (`fg-violet-500`) only when none fit.
 
 Tailwind usage: `bg-fg-violet-500` / `text-fg-grey-700` / `border-fg-grey-200`. CSS: `var(--fg-violet)` / `var(--accent)`.
+
+`fg` is the library's token prefix (`--fg-*`, `bg-fg-*`). It dates from the Forge UI name and is kept as-is for compatibility.
 
 ## Primitive palette (`--fg-*`)
 
@@ -169,7 +171,7 @@ Set `data-theme="dark"` on `<html>` (or on any container; a nested `data-theme="
 - `bg-fg-black` fills (dark buttons, tooltips, black cards) stay dark in dark mode via `--fg-black-fill`, so white text on them is fine. `text-fg-black` flips to the light ink.
 - Colored text (`text-fg-blue`, `text-fg-green`…) switches to a lighter shade automatically; `bg-fg-*-50/100/200` tints become dark tints; 700–900 text steps become light.
 - In CSS, never hard-code `#fff` / `white` as a background; use `var(--background)`. Mixing a tint: `color-mix(in srgb, var(--fg-blue) 8%, var(--background))`.
-- Brand themes from forgeui.org/docs/theme include the matching dark scale.
+- Brand themes from aideui.com/docs/theme include the matching dark scale.
 
 ## Shape + elevation
 

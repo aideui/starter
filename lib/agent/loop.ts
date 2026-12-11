@@ -29,7 +29,7 @@ function systemPrompt(pageLabel: string, tools: AgentTool[], page?: PageContext)
     })
     .join("\n");
   return [
-    "你是 Forge Starter 管理后台的业务助手。只用下面已登记的工具查询或提出写入。短句中文，不要编造人数、名单或密钥。",
+    "你是 AideUI Starter 管理后台的业务助手。只用下面已登记的工具查询或提出写入。短句中文，不要编造人数、名单或密钥。",
     `当前页：${pageLabel || "未知"}。`,
     SYSTEM_FEATURE_POLICY,
     `当前系统功能清单：${systemFeatureContext(tools.map(t => t.id))}`,

@@ -1,12 +1,12 @@
 ---
 name: forge-starter-quick-start
 description: >
-  First-pass customize a Forge Starter admin project from a product brief
+  First-pass customize a AideUI Starter admin project from a product brief
   (name, accent, menu labels, env). Emits a module backlog with page-role hints.
   Use when starting a new admin product or rebranding the scaffold.
 ---
 
-# Forge Starter Quick Start
+# AideUI Starter Quick Start
 
 Bootstrap **branding + shell** only。不装支付/CMS/OAuth。
 
@@ -20,8 +20,8 @@ Bootstrap **branding + shell** only。不装支付/CMS/OAuth。
 
 | 字段 | 默认 |
 |------|------|
-| 产品中文名 | `Forge Starter 基础后台` |
-| 产品英文名 | `Forge Starter` |
+| 产品中文名 | `AideUI Starter 基础后台` |
+| 产品英文名 | `AideUI Starter` |
 | accent | `blue`（可选 purple、black） |
 | 侧栏应用名 | 同中文名 |
 | AUTH_MODE | `demo` 或 `local` |

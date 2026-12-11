@@ -1,6 +1,6 @@
 # app-layout
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/app-layout.tsx`；core **0.11.6**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/app-layout.tsx`；core **0.14.1**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AppLayout (value)
@@ -41,7 +41,7 @@
 | `defaultLanguage` | 否 | `LanguageCode \| undefined` |  |
 | `onLanguageChange` | 否 | `((language: AppLayoutLanguage) => void) \| undefined` |  |
 | `pageHeaderVariant` | 否 | `AppLayoutPageHeaderVariant \| undefined` |  |
-| `askAi` | 否 | `AskAiProps \| undefined` | Optional Forge Agent entry for every header variant. |
+| `askAi` | 否 | `AskAiProps \| undefined` | Optional AideUI Agent entry for every header variant. |
 | `onBack` | 否 | `(() => void) \| undefined` |  |
 | `primaryAction` | 否 | `{ label: string; onClick?: () => void; } \| undefined` |  |
 | `secondaryAction` | 否 | `{ label: string; onClick?: () => void; } \| undefined` |  |
@@ -55,8 +55,8 @@
 | `showFavorite` | 否 | `boolean \| undefined` | 是否在 page header 显示收藏操作（默认：home variant 不显示，detail variant 显示） |
 | `hideHeader` | 否 | `boolean \| undefined` | 完全隐藏 page header 区（标题 / 按钮 / 边框）。chat / 沉浸式页面用 |
 | `sidebarSlot` | 否 | `ReactNode` | 完全自定义 sidebar 主体，优先于 menuSections 和旧的两个菜单分组。 |
-| `sidebarWidth` | 否 | `string \| undefined` | Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density. |
-| `collapsedSidebarWidth` | 否 | `string \| undefined` | Collapsed sidebar rail width. Accepts any CSS length; default keeps the Forge starter density. |
+| `sidebarWidth` | 否 | `string \| undefined` | Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density. |
+| `collapsedSidebarWidth` | 否 | `string \| undefined` | Collapsed sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density. |
 | `defaultSidebarCollapsed` | 否 | `boolean \| undefined` | 桌面端侧栏初始收起为窄条，用户仍可通过菜单按钮展开 |
 | `hideSidebarWidgets` | 否 | `boolean \| undefined` | 隐藏 sidebar 底部那一排 widget icon（语言、日历、通知、消息），profile 卡保留 |
 | `teamLabels` | 否 | `TeamSwitcherLabels \| undefined` | 自定义 team switcher 下拉里 invite / settings / createNew 按钮的文案 |
@@ -184,7 +184,7 @@ export interface AppLayoutProps {
   defaultLanguage?: AppLayoutLanguage;
   onLanguageChange?: (language: AppLayoutLanguage) => void;
   pageHeaderVariant?: AppLayoutPageHeaderVariant;
-  /** Optional Forge Agent entry for every header variant. */
+  /** Optional AideUI Agent entry for every header variant. */
   askAi?: AskAiProps;
   onBack?: () => void;
   primaryAction?: { label: string; onClick?: () => void };
@@ -204,9 +204,9 @@ export interface AppLayoutProps {
   hideHeader?: boolean;
   /** 完全自定义 sidebar 主体，优先于 menuSections 和旧的两个菜单分组。 */
   sidebarSlot?: ReactNode;
-  /** Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density. */
+  /** Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density. */
   sidebarWidth?: string;
-  /** Collapsed sidebar rail width. Accepts any CSS length; default keeps the Forge starter density. */
+  /** Collapsed sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density. */
   collapsedSidebarWidth?: string;
   /** 桌面端侧栏初始收起为窄条，用户仍可通过菜单按钮展开 */
   defaultSidebarCollapsed?: boolean;

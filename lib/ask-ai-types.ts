@@ -1,4 +1,4 @@
-import type { ComposerSource } from "@forge-ui-official/core";
+import type { ComposerSource } from "@aideui/core";
 export const ASK_AI_ENV_MODEL_ID = "env";
 
 export type AskAiRuntimeSource = "model" | "env" | "none";

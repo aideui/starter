@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Button, Grid, GridItem, SelectOption, TextArea, TextField } from "@forge-ui-official/core";
+import { Button, Grid, GridItem, SelectOption, TextArea, TextField } from "@aideui/core";
 import { siteConfig } from "@/config/site";
 import { accountCreateSchema } from "@/lib/accounts/input";
 import { accountFormFields, type AgentFormBlock } from "@/lib/agent/forms";

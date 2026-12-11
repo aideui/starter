@@ -5,7 +5,7 @@
  * Left meta/members/files + right progress/checklist/activity.
  */
 
-import { AddCircleLinear, Pen2Linear, UserPlusLinear } from "@forge-ui-official/core/icons";
+import { AddCircleLinear, Pen2Linear, UserPlusLinear } from "@aideui/core/icons";
 import {
   Avatar,
   AvatarGroup,
@@ -14,7 +14,7 @@ import {
   FileCard,
   ProgressBar,
   StatusBadge,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

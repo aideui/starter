@@ -2,18 +2,18 @@
 
 /**
  * File manager — micellaneous-template/files
- * https://www.forgeui.org/templates/micellaneous-template/files
+ * https://aideui.com/templates/micellaneous-template/files
  */
 
 import { useState } from "react";
-import { MagniferLinear } from "@forge-ui-official/core/icons";
+import { MagniferLinear } from "@aideui/core/icons";
 import {
   Button,
   FileCard,
   FileTypeIcon,
   PlusIcon,
   TextField,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

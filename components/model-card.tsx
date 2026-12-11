@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { DangerTriangleLinear } from "@forge-ui-official/core/icons";
-import { Button, SurfaceCard, StatusBadge, Tooltip } from "@forge-ui-official/core";
+import { DangerTriangleLinear } from "@aideui/core/icons";
+import { Button, SurfaceCard, StatusBadge, Tooltip } from "@aideui/core";
 import { siteConfig } from "@/config/site";
 
 export function ModelCard({

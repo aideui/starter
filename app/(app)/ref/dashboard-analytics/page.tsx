@@ -2,7 +2,7 @@
 
 /**
  * Analytics dashboard — templates/(dashboards)/dashboards/analytics
- * https://www.forgeui.org/templates/dashboards/analytics
+ * https://aideui.com/templates/dashboards/analytics
  */
 
 import {
@@ -14,7 +14,7 @@ import {
   TagBoldDuotone,
   VideocameraRecordLinear,
   WalletBoldDuotone,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import {
   Button,
   CellText,
@@ -27,7 +27,7 @@ import {
   ProgressStatCard,
   type ColumnDef,
   type MapRegion,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";
