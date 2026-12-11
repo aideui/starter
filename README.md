@@ -3,7 +3,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/aideui/starter?style=flat-square)](https://github.com/aideui/starter/stargazers)
 [![License: MIT](https://img.shields.io/github/license/aideui/starter?style=flat-square)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/aideui/starter?style=flat-square)](https://github.com/aideui/starter/releases)
-[![Live Demo](https://img.shields.io/badge/demo-starter.forgeui.org-0ea5e9?style=flat-square)](https://starter.forgeui.org/)
+[![Live Demo](https://img.shields.io/badge/demo-starter.aideui.com-0ea5e9?style=flat-square)](https://starter.aideui.com/)
 [![Use this template](https://img.shields.io/badge/GitHub-Use_this_template-238636?style=flat-square&logo=github)](https://github.com/aideui/starter/generate)
 
 **AI 原生的企业级 B 端脚手架** — 用 [AideUI](https://github.com/aideui/aideui) 搭管理后台时，把登录、列表、详情、RBAC 样板和 Agent skills 已经定过的选择收进同一套壳，人和 Coding Agent 从同一起点开工。
@@ -11,7 +11,7 @@
 > 这是可 fork / Use this template 的起点，不是可直接售卖的成品 SaaS，也不是「克隆下来就有一家公司」的全家桶。边界见下方「适合 / 不适合 / 取舍」。
 
 <p align="center">
-  <a href="https://starter.forgeui.org/">
+  <a href="https://starter.aideui.com/">
     <img
       src="docs/assets/readme-hero.png"
       alt="AideUI Starter — 管理后台工作台预览"
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://starter.forgeui.org/"><strong>Live Demo</strong></a>
+  <a href="https://starter.aideui.com/"><strong>Live Demo</strong></a>
   ·
   <a href="https://github.com/aideui/starter/generate"><strong>Use this template</strong></a>
   ·
@@ -60,7 +60,7 @@ docker compose up -d --wait
 pnpm install && pnpm db:migrate && pnpm db:seed && pnpm dev
 ```
 
-本地打开 [http://localhost:3000](http://localhost:3000)。线上预览：[https://starter.forgeui.org/](https://starter.forgeui.org/)。
+本地打开 [http://localhost:3000](http://localhost:3000)。线上预览：[https://starter.aideui.com/](https://starter.aideui.com/)。
 
 更完整的环境变量、种子与排错见下方「快速开始」与 [docs/setup.md](docs/setup.md)。组件库：[aideui/aideui](https://github.com/aideui/aideui) · 官网：[aideui.com](https://aideui.com)。
 

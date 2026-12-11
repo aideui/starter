@@ -6,7 +6,7 @@
 
 ### 品牌
 
-- Forge UI 更名为 AideUI：依赖换成 `@aideui/core` 0.14.1 和 `@aideui/agent` 0.8.0（API 不变），界面文案、logo、favicon、仓库和文档链接同步更新；同步 aideui-skill 到 core 0.14.1 对应版本。演示站域名暂仍为 starter.forgeui.org。
+- Forge UI 更名为 AideUI：依赖换成 `@aideui/core` 0.14.1 和 `@aideui/agent` 0.8.0（API 不变），界面文案、logo、favicon、仓库和文档链接同步更新；同步 aideui-skill 到 core 0.14.1 对应版本。演示站迁到 https://starter.aideui.com（自有服务器 Node.js 运行，Workers 部署保留为备用）。
 
 ### 交互底层
 

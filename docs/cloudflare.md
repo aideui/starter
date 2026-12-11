@@ -25,14 +25,9 @@ pnpm preview:cloudflare
 4. 需要模型或邮件服务时，配置服务端 `ASK_AI_LLM_*` / `SMTP_*` 变量和相应 secrets。模型管理页登记的模型配置存储在数据库。
 5. 执行 `pnpm deploy:cloudflare`，先用部署返回的 `workers.dev` 地址验证。这个命令会重新构建，避免发布旧产物。
 
-## 域名切换顺序
+## 域名
 
-正式域名为 `starter.forgeui.org`，已在 `wrangler.jsonc` 声明 Workers Custom Domain。根域名 `aideui.com` 保留原网站。以下切换步骤已完成。
-
-1. 在 Workers 临时域名验证登录、CRUD、刷新持久化、权限和 AideUI Agent。
-2. 保存 GitHub Pages 设置及原 DNS 记录，给 Worker 添加该自定义域名，并替换原 GitHub CNAME。
-3. 验证 HTTPS、自定义域名、静态资源和深链刷新。
-4. 新站验证通过后禁用 `aideui/aideui-starter` 的 GitHub Pages。
+官方演示站 `https://starter.aideui.com` 自 2026-12 起跑在自有服务器（Node.js `next start` + nginx，见 [self-host.md](self-host.md)），数据库仍是同一个 Neon 库。Workers 部署保留为备用，只有 `workers.dev` 地址；旧域名 `starter.forgeui.org` 不再续费。早期从 GitHub Pages 切到 Workers 的记录见下方历史链接。
 
 发布前在目标库执行 `pnpm db:migrate`。已有库会补上 `auth_sessions`，并把以后新用户的 `role_code` 默认值保持为 `readonly`；既有用户角色和业务数据保留。旧 local JWT 需重新登录。运行时不会再补回角色授权。空库首次使用显式 `pnpm db:seed`，升级现有库不必为了补表再初始化角色。
 

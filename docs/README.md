@@ -23,6 +23,7 @@
 | 接 AideUI Agent 的任务和确认 | [ask-ai-harness.md](ask-ai-harness.md)、[ask-ai-agent-components.md](ask-ai-agent-components.md) |
 | 让助手理解业务字段和动作 | [agent-semantic-foundation.md](agent-semantic-foundation.md) |
 | 部署到 Workers | [cloudflare.md](cloudflare.md) |
+| 部署到自有服务器（Node.js） | [self-host.md](self-host.md) |
 
 ## Agent 先读什么
 

@@ -3,9 +3,6 @@
   "name": "forge-starter",
   "workers_dev": true,
   "preview_urls": false,
-  "routes": [
-    { "pattern": "starter.forgeui.org", "custom_domain": true }
-  ],
   "main": "worker.ts",
   "compatibility_date": "2026-09-28",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -23,7 +20,7 @@
     "AUTH_MODE": "local",
     "SEMANTIC_ENABLED": "true",
     "REGISTRATION_ENABLED": "false",
-    "APP_URL": "https://starter.forgeui.org"
+    "APP_URL": "https://starter.aideui.com"
   },
   "observability": { "enabled": true }
 }
