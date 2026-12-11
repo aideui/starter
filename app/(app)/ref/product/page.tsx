@@ -2,7 +2,7 @@
 
 /**
  * Product multi-tab detail — ecommerce/products/[id]
- * https://www.forgeui.org/templates/.../products
+ * https://aideui.com/templates/.../products
  */
 
 import { useMemo, useState } from "react";
@@ -15,7 +15,7 @@ import {
   TabBar,
   TabsContent,
   type ColumnDef,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";
@@ -95,7 +95,7 @@ export default function RefProductPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-xl font-semibold text-fg-black">Forge Watch Pro</h2>
+            <h2 className="text-xl font-semibold text-fg-black">Aide Watch Pro</h2>
             <StatusBadge label="在售" color="green" />
           </div>
           <p className="mt-1 text-sm text-fg-grey-500">SKU-WT-2041 · 智能穿戴</p>

@@ -74,7 +74,7 @@ connected -> disconnected
 /settings/danger
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Settings groups: `ListGroup`, `TabBar`, `ButtonGroup`
 - Team: `UserCard`, `AvatarGroup`, `FullWidthTable`, `StatusBadge`

@@ -1,6 +1,6 @@
 # approval
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval.tsx`；core **0.11.6**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval.tsx`；core **0.14.1**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Approval (value)
@@ -139,7 +139,7 @@ export type ConfirmField = ApprovalField;
 ## 选型
 
 - 写操作、付款、删除前请用户确认（风险、前后对比、允许范围、拒绝原因）→ `Approval`
-- Forge Agent 运行时的提案确认 → `ConfirmCard`
+- AideUI Agent 运行时的提案确认 → `ConfirmCard`
 
 不要用：
 - 只读查询 → 不需要确认

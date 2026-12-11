@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Breadcrumbs } from "@forge-ui-official/core";
+import { Breadcrumbs } from "@aideui/core";
 import { siteConfig } from "@/config/site";
 import { AskAiEntry } from "@/components/ask-ai-entry";
 import type { RefPageMeta } from "@/lib/reference/catalog";

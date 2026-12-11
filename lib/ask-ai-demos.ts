@@ -1,4 +1,4 @@
-import type { AskAiSessionItem } from "@forge-ui-official/core";
+import type { AskAiSessionItem } from "@aideui/core";
 
 export type AskAiDemoId = "page" | "next" | "status" | "rbac";
 

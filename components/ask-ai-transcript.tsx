@@ -5,7 +5,7 @@ import { isPresentationBlock } from "@/lib/agent/presentation";
 import { AskAiForm, type ConfirmFormIntent } from "./ask-ai-form";
 import { AskAiHarness, askAiToolReceipt, type ReplyToHarness } from "./ask-ai-harness";
 import { useState } from "react";
-import { ConfirmCard, RunProgress } from "@forge-ui-official/agent";
+import { ConfirmCard, RunProgress } from "@aideui/agent";
 import { isAgentTaskRow } from "@/lib/ask-ai-progress";
 import { useRouter } from "next/navigation";
 import {
@@ -23,7 +23,7 @@ import {
   RecommendationCard,
   StreamingAnswer,
   ToolChips,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { siteConfig } from "@/config/site";
 import type { AgentBlock, AgentDownloadBlock } from "@/lib/agent/types";
 import {

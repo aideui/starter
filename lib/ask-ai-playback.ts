@@ -1,4 +1,4 @@
-import type { StreamingAnswerProps, StreamingAnswerStatus } from "@forge-ui-official/core";
+import type { StreamingAnswerProps, StreamingAnswerStatus } from "@aideui/core";
 
 /** Transport states understood by StreamingAnswer. A network pause stays "streaming". */
 export type AskAiAnswerStatus = StreamingAnswerStatus;

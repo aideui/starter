@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { KebabMenu } from "@forge-ui-official/core";
-import { PenLinear, TrashBinMinimalisticLinear } from "@forge-ui-official/core/icons";
+import { KebabMenu } from "@aideui/core";
+import { PenLinear, TrashBinMinimalisticLinear } from "@aideui/core/icons";
 import { siteConfig } from "@/config/site";
 
 export type WorkspaceFolder = {

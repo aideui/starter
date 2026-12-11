@@ -11,7 +11,7 @@ import {
   ButtonGroup,
   StatusBadge,
   TextArea,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

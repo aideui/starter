@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import {
   AgentCodeBlock, AgentDiffTable, AgentFlowchart, Button, Checklist, ChecklistItem,
   DataTable, CellText, CommandSearch, ContextCards, InsightCards, RecommendationCard, ToolChips,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { siteConfig } from "@/config/site";
 import { presentationBlockSchema, type AgentPresentationBlock } from "@/lib/agent/presentation";
 

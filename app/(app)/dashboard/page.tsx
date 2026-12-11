@@ -2,7 +2,7 @@
 
 /**
  * Dashboard layout: Forge ecommerce-2
- * https://www.forgeui.org/templates/dashboards/ecommerce-2
+ * https://aideui.com/templates/dashboards/ecommerce-2
  * Business domain: admin account management
  */
 
@@ -13,7 +13,7 @@ import {
   ArrowRightUpLinear,
   BoxBoldDuotone,
   PenLinear,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import {
   BarChartStatCard,
   BubbleChart,
@@ -37,7 +37,7 @@ import {
   StatusBadge,
   type ColumnDef,
   type MapRegion,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { siteConfig } from "@/config/site";
 import { AskAiEntry } from "@/components/ask-ai-entry";
 import { useAccountsStore } from "@/components/accounts-store";

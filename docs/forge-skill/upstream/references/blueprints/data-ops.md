@@ -72,7 +72,7 @@ published -> archived
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Workbench: `StatCard`, charts, job warning `ListGroup`
 - Dataset/report lists: `FullWidthTable`, `Toolbar`, `StatusBadge`

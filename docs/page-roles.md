@@ -1,6 +1,6 @@
 # Starter 页面角色与接线目录
 
-通用角色、线框和模板标准唯一正文：[forge-skill](https://github.com/forge-ui/forge/tree/main/skills/forge-skill)。同步入口见 [forge-skill/README.md](forge-skill/README.md)，同步后读 `forge-skill/upstream/references/page-recommended-standard.md` 与 `page-design-dimensional.md`。模板为风格基准，Starter 业务页为接线参考，二者不是同一验收。
+通用角色、线框和模板标准唯一正文：[forge-skill](https://github.com/aideui/aideui/tree/main/skills/aideui-skill)。同步入口见 [forge-skill/README.md](forge-skill/README.md)，同步后读 `forge-skill/upstream/references/page-recommended-standard.md` 与 `page-design-dimensional.md`。模板为风格基准，Starter 业务页为接线参考，二者不是同一验收。
 
 ## 选型与工作流
 
@@ -28,7 +28,7 @@
 | split | `/ref/split` | — |
 | calendar | `/ref/calendar` | — |
 | chat | `/ref/chat` | — |
-| agent | `/ref/agent` | Forge Agent 示范问答 |
+| agent | `/ref/agent` | AideUI Agent 示范问答 |
 | checklist | `/ref/checklist` | `/ref/task` 清单 |
 | files | `/ref/files` | — |
 | settings | `/ref/settings` | `settings/apps` + 头像菜单弹窗 |

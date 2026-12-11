@@ -1,8 +1,8 @@
 import { MODULES } from "./modules.generated";
 
 export const siteConfig = {
-  name: "Forge Starter",
-  teamName: "Forge Starter 基础后台",
+  name: "AideUI Starter",
+  teamName: "AideUI Starter 基础后台",
   accent: "blue" as const,
 };
 

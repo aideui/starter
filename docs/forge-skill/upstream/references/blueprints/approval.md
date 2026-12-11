@@ -73,7 +73,7 @@ pending -> escalated
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Queue: `FullWidthTable`, `Toolbar`, `StatusBadge`, `Pagination`
 - Detail/inspector: `DescriptionItem`, `TabBar`, `ListGroup`, `HistoryGrouped`

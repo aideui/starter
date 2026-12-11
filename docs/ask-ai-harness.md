@@ -1,6 +1,6 @@
-# Forge Agent Harness v1
+# AideUI Agent Harness v1
 
-> 2026-11：Forge Agent 升级为 Forge Agent。运行时（engine、types、progress）移入 `@forge-ui-official/agent/harness`，Starter 的 `lib/harness` 只保留适配器与 Postgres 存储；助手面板换成 Forge Agent 的 `AgentPanel`，选择、确认单和步骤分别用 `ChoiceCard`、`ConfirmCard`、`RunProgress`。协议、接口和测试不变。
+> 2026-11：AideUI Agent 升级为 AideUI Agent。运行时（engine、types、progress）移入 `@aideui/agent/harness`，Starter 的 `lib/harness` 只保留适配器与 Postgres 存储；助手面板换成 AideUI Agent 的 `AgentPanel`，选择、确认单和步骤分别用 `ChoiceCard`、`ConfirmCard`、`RunProgress`。协议、接口和测试不变。
 
 Starter 是唯一开发、设计和验收基准。通用核心先在 Starter 验证，再把同一版本接入数据集 `main`、`yiliao` 的业务适配器。
 
@@ -10,7 +10,7 @@ Starter 是唯一开发、设计和验收基准。通用核心先在 Starter 验
 
 ```mermaid
 flowchart TD
-  UI[Forge Agent 面板 / 表单 / 选择器] --> API[认证 API]
+  UI[AideUI Agent 面板 / 表单 / 选择器] --> API[认证 API]
   API --> H[通用 Harness 状态机]
   H --> M[ModelPort]
   H --> K[Context / KnowledgePort]
@@ -30,14 +30,14 @@ flowchart TD
 
 | 边界 | 接口与责任 |
 | --- | --- |
-| `types.ts / engine.ts`（现由 `@forge-ui-official/agent/harness` 提供，本地文件只转出） | JSON 协议、8 步上限、90 秒截止、会话版本 CAS、暂停与结构化回复；不引用 Next、Drizzle、账号、模型 SDK 或 Forge |
+| `types.ts / engine.ts`（现由 `@aideui/agent/harness` 提供，本地文件只转出） | JSON 协议、8 步上限、90 秒截止、会话版本 CAS、暂停与结构化回复；不引用 Next、Drizzle、账号、模型 SDK 或 Forge |
 | `model.next` | 统一消息和工具调用；模型 ID、服务地址和密钥由服务端模型适配器解析 |
 | `capabilities.list/invoke` | 读取、页面操作、写入提案三个效果；权限、参数与记录校验留在业务适配器 |
 | `context.resolve` | 当前页、允许的结构化业务契约和检索事实；不是授权来源 |
 | `TaskStore` | 创建、归属查询、CAS 更新、最近 20 个会话；`postgres-store.ts` 是可替换实现 |
 | `operations.retire` | 新目标或取消使待执行提案失效；实际写库由现有页面 API 事务完成 |
 | `presentation.finalize` | 持久化模型标签、建议等应用展示数据；核心不理解 UI block |
-| `AskAiHarness` | 用 Forge Agent 的 `ChoiceCard` 仅渲染协议：候选、指定目标、取消、状态与处理记录；账号表单仍是业务组件 |
+| `AskAiHarness` | 用 AideUI Agent 的 `ChoiceCard` 仅渲染协议：候选、指定目标、取消、状态与处理记录；账号表单仍是业务组件 |
 
 不引入额外 agent 框架或向量库依赖。端口允许以后更换模型、存储或检索实现，当前规模下可以直接审查状态转移和 SQL 事务。
 
@@ -93,7 +93,7 @@ flowchart TD
 
 `pnpm modules:generate` 更新浏览器安全目录与独立服务端注册表；`pnpm typecheck`、`pnpm check` 拒绝未登记模块、空知识、缺少 reader/不可读理由或生成漂移。通用 reader 先校验当前用户会话与读取权限，再调用已有服务，按白名单与敏感字段黑名单递归裁剪。专用工具保留原语义。
 
-通用写草稿使用 manifest.draft 的共享 Zod、字段及动作白名单；必须声明真实页面适配器，不生成直接写库工具。确认单、页面保存、If-Match、事务回执和保存后读回仍各自生效。骨架默认不开启写入，未完成业务服务时明确报错。按用户配置 Forge Agent 权限（工场 access.ts）不在本轮范围。
+通用写草稿使用 manifest.draft 的共享 Zod、字段及动作白名单；必须声明真实页面适配器，不生成直接写库工具。确认单、页面保存、If-Match、事务回执和保存后读回仍各自生效。骨架默认不开启写入，未完成业务服务时明确报错。按用户配置 AideUI Agent 权限（工场 access.ts）不在本轮范围。
 
 ## 接入一个新业务
 

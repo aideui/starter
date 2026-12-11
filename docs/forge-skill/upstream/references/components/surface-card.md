@@ -1,6 +1,6 @@
 # surface-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/surface-card.tsx`；core **0.11.6**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/surface-card.tsx`；core **0.14.1**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SurfaceCard (value)
@@ -307,4 +307,4 @@ export type SurfaceCardPadding = "none" | "sm" | "md" | "lg";
 
 ## 选型
 
-当前已导出的 SurfaceCard 提供中性内容容器；API 以本页生成部分为准。它不自动证明计划中的模板风格标题 Panel 已完成。先对照 Screen；需要新增公共契约时用 FORGE-GAP 请求决定。
+当前已导出的 SurfaceCard 提供中性内容容器；API 以本页生成部分为准。它不自动证明计划中的模板风格标题 Panel 已完成。先对照 Screen；需要新增公共契约时用 AIDEUI-GAP 请求决定。

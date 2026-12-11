@@ -100,7 +100,7 @@
 | C5 | 通过 | `components/ask-ai-harness.tsx:35`；`lib/ask-ai-progress.ts:23` | 状态有中文文字，不靠颜色表达 |
 | C6 | 通过 | `components/ask-ai-transcript.tsx:278`、`:305`；`components/ask-ai-form.tsx:43`；`components/ask-ai-harness.tsx:73` | 草稿/确认同时在控件和回调拦 disabled；普通工具事件为「已调用」，不会据调用开始声称完成 |
 | C7 | 通过 | `components/ask-ai-harness.tsx:35`；`components/ask-ai-presentation.tsx:20` | DescriptionItem 使用 content；对照安装包 types 核全部 Agent props；图表序列有界且校验总量 |
-| C8 | 通过 | `node_modules/@forge-ui-official/core/dist/index.d.ts:102`；`components/ask-ai-presentation.tsx:4` | 使用已安装版本真实导出，未引入 Toast/Drawer/Sheet |
+| C8 | 通过 | `node_modules/@aideui/core/dist/index.d.ts:102`；`components/ask-ai-presentation.tsx:4` | 使用已安装版本真实导出，未引入 Toast/Drawer/Sheet |
 | C9 | 不适用 | `components/ask-ai-transcript.tsx:288` | 此处为只读查询表，没有独立详情接口或重复查看操作列；导航仍走现有页面动作 |
 | C10 | 不适用 | `components/ask-ai-presentation.tsx:26` | 未新增详情指标卡 |
 

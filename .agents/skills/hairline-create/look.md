@@ -1,6 +1,6 @@
 # The look
 
-## Forge Starter browser policy
+## AideUI Starter browser policy
 
 Default: build and validate, then reuse the existing Chrome session to inspect the eight URLs below. Do not launch system Google Chrome. `look.mjs` is optional and exits before installing dependencies or launching a browser unless `HAIRLINE_LOOK_BROWSER` explicitly points to bundled Chromium or Chrome for Testing. Its optional dependency is npm `playwright-core@1` in a separate cache. The isolated browser is closed in `finally`.
 

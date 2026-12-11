@@ -2,7 +2,7 @@
 
 # Admin Module Playbook
 
-Use this before building back-office systems or modules. The goal is to make the agent think like an admin product designer first, then compose Forge UI components second.
+Use this before building back-office systems or modules. The goal is to make the agent think like an admin product designer first, then compose AideUI components second.
 
 Good admin screens are not reports with many cards. They are work surfaces for managing objects, reviewing state, taking action, and recovering from mistakes.
 
@@ -10,7 +10,7 @@ A professional admin product is not one CRUD page. It is a connected system: nav
 
 ## Research Baseline
 
-This playbook combines Forge templates with common patterns from mature admin ecosystems:
+This playbook combines AideUI templates with common patterns from mature admin ecosystems:
 
 - React Admin models a back-office product around `Resource` definitions with list, create, edit, and show surfaces.
 - Refine models resources with list/create/edit/show routes and standard table/form/show/delete actions.
@@ -22,7 +22,7 @@ This playbook combines Forge templates with common patterns from mature admin ec
 
 Before writing code, classify the task. A product can combine multiple types.
 
-| Intent | Signals in the request | Primary model | Usual Forge surfaces |
+| Intent | Signals in the request | Primary model | Usual AideUI surfaces |
 |---|---|---|---|
 | Resource management | orders, customers, projects, tasks, files, templates, users, invoices, rules | object lifecycle | list, detail, create/edit, delete/confirm, filters, batch actions |
 | Analytics / monitoring | metrics, trends, dashboard, report, status, anomalies | insight and drill-down | KPI cards, charts, detail table, date filters, export |
@@ -62,7 +62,7 @@ Core modules: <Module A>, <Module B>, <Module C>.
 Workbench: shows KPIs, exceptions, assigned work, recent activity, and shortcuts into resource lists.
 Operational loops: <queue -> detail -> action -> feedback>, <create/import -> validate -> review -> publish>.
 Governance: roles, permissions, audit, settings, import/export, notification/job center.
-Closest Forge references: project-template overview/projects/tasks/members/files/invoices, ecommerce products/orders/customers.
+Closest AideUI references: project-template overview/projects/tasks/members/files/invoices, ecommerce products/orders/customers.
 ```
 
 For system requests, build at least:
@@ -137,7 +137,7 @@ State model: <states> with <important transitions>.
 List behavior: <search/filter/sort/page/url/bulk>.
 Mutation surfaces: <modal/drawer/full route/inline>.
 Feedback states: <loading/empty/no results/error/permission/success>.
-Closest Forge references: <template/case names>.
+Closest AideUI references: <template/case names>.
 ```
 
 Keep the brief short. Its job is to stop the agent from writing a report-like dashboard when the product needs an operational module.
@@ -158,7 +158,7 @@ Choose the surface by product need, not by habit.
 
 In Next.js App Router, if a modal/drawer should be shareable, consider route-backed UI using parallel/intercepting routes. If it is a transient quick action, local state is fine.
 
-Examples from Forge templates:
+Examples from AideUI templates:
 
 - Ecommerce products: product list, product detail, new product, edit product, delete confirmation, product orders tab, reviews tab.
 - Ecommerce orders: order list, order detail, invoice page, new order, delete confirmation, status badges, date/filter toolbar.
@@ -259,12 +259,12 @@ A management list usually needs:
 - Pinned columns for wide operational tables when identity/actions must remain visible.
 - Density mode when the same table serves both review and bulk operation workflows.
 
-Forge mapping:
+AideUI mapping:
 
 - Toolbar: `Toolbar`, `ToolbarSearchInput`, `ToolbarFilterButton`, `ToolbarDatepicker`, `ToolbarShowSelect`, `ToolbarActions`.
 - Data: `FullWidthTable` for full-page management lists; `DataTable` for embedded dashboard/detail tables; `StatusBadge`, `CellActions`, `CellKebabMenu`, `KebabMenu`, `Pagination`.
 - Confirmation: `ConfirmationDialog` with controlled `open` / `onOpenChange`; omit `open` only for inline content in an existing host shell. Do not double-wrap controlled mode.
-- Feedback: use inline form/list feedback for validation and recoverable errors. Forge exports `ToastProvider` and `useToast` (`toast`, `dismiss`, `update`). Place the hook below the provider or reuse the host notification system; durable failures still need inline feedback. `NotificationItem` remains suitable for notification centers and job lists.
+- Feedback: use inline form/list feedback for validation and recoverable errors. AideUI exports `ToastProvider` and `useToast` (`toast`, `dismiss`, `update`). Place the hook below the provider or reuse the host notification system; durable failures still need inline feedback. `NotificationItem` remains suitable for notification centers and job lists.
 
 From design systems: data table toolbars commonly host primary actions, search, filtering, table settings, and utilities; selected rows should reveal batch actions rather than forcing repetitive row-by-row work.
 
@@ -319,9 +319,9 @@ import {
   ToolbarFilterButton,
   type ColumnDef,
   type KebabMenuItem,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AddCircleLinear, EyeLinear, PenLinear, TrashBinTrashLinear, MagniferLinear } from "@forge-ui-official/core/icons";
+import { AddCircleLinear, EyeLinear, PenLinear, TrashBinTrashLinear, MagniferLinear } from "@aideui/core/icons";
 
 type OrderStatus = "draft" | "pending" | "paid" | "void";
 type OrderRow = { id: string; number: string; customer: string; status: OrderStatus; updatedAt: string };
@@ -433,7 +433,7 @@ A detail page usually needs:
 - Danger actions with clear impact.
 - A clear path back to the filtered list, not only browser back.
 
-Forge mapping:
+AideUI mapping:
 
 - Header: `AppLayout pageHeaderVariant="detail"`, `Breadcrumbs`, `PageHeader`.
 - Fields: `DescriptionItem`, `ListGroup`, `ListItem`. `DescriptionItem` uses `content`, not `value`; `ListGroup` requires `title` and `items`.
@@ -492,7 +492,7 @@ A create/edit surface usually needs:
 - Long forms may need draft save or autosave; edit routes may need concurrent-edit handling.
 - Conditional fields and repeatable field arrays should be driven by the object schema, not ad hoc visibility hacks.
 
-Forge mapping:
+AideUI mapping:
 
 - Forms: `TextField`, `TextArea`, `SelectOption`, `Datepicker`, `Checkbox`, `FileUpload`, `MediaUpload`, `Stepper`.
 - Actions: `Button`, `IconButton`.
@@ -512,7 +512,7 @@ Field error mapping skeleton:
 "use client";
 
 import { useActionState, useState } from "react";
-import { Button, TextField } from "@forge-ui-official/core";
+import { Button, TextField } from "@aideui/core";
 import { createOrder, type OrderFormState } from "../actions";
 
 export function OrderForm() {
@@ -590,7 +590,7 @@ Dialog/drawer selection:
 
 - Confirmation dialog: delete, archive, revoke, reset, void invoice, discard changes.
 - Form modal: quick add/edit/assign/change status with a small field count.
-- Drawer: create/update while keeping list context, especially modern admin templates. Forge exports controlled `Drawer` with `open`, `onOpenChange`, `title`, `children`, optional `footer` and `side`; verify installed-version props. A route-backed panel remains a separate navigation choice; do not infer a `Sheet` export.
+- Drawer: create/update while keeping list context, especially modern admin templates. AideUI exports controlled `Drawer` with `open`, `onOpenChange`, `title`, `children`, optional `footer` and `side`; verify installed-version props. A route-backed panel remains a separate navigation choice; do not infer a `Sheet` export.
 - Full route: complex create/edit, deep validation, uploads, multi-step workflows.
 - Alert/banner: non-blocking warnings such as sync delay, read-only mode, partial failure.
 
@@ -602,7 +602,7 @@ Compatibility inline-mode skeleton (intentionally omits `open` inside one native
 "use client";
 
 import { useRef } from "react";
-import { ConfirmationDialog } from "@forge-ui-official/core";
+import { ConfirmationDialog } from "@aideui/core";
 
 export function DeleteOrderDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -673,8 +673,8 @@ State/action matrix example:
 Typed row action map example:
 
 ```tsx
-import type { KebabMenuItem } from "@forge-ui-official/core";
-import { EyeLinear, PenLinear, TrashBinTrashLinear } from "@forge-ui-official/core/icons";
+import type { KebabMenuItem } from "@aideui/core";
+import { EyeLinear, PenLinear, TrashBinTrashLinear } from "@aideui/core/icons";
 
 type InvoiceStatus = "draft" | "sent" | "paid" | "void";
 type Invoice = { id: string; status: InvoiceStatus };
@@ -827,7 +827,7 @@ export default async function OrdersPage({
 // app/orders/_components/orders-screen.tsx
 "use client";
 
-import { AppLayout } from "@forge-ui-official/core";
+import { AppLayout } from "@aideui/core";
 import { useState } from "react";
 import { OrdersTable } from "./orders-table";
 
@@ -895,7 +895,7 @@ export async function archiveOrder(
 
 import { useActionState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { ConfirmationDialog } from "@forge-ui-official/core";
+import { ConfirmationDialog } from "@aideui/core";
 import { archiveOrder, type ArchiveState } from "../actions";
 
 export function ArchiveOrderDialog({ orderId }: { orderId: string }) {
@@ -1054,7 +1054,7 @@ Before coding, decide:
 - What filters and sorts help users find work?
 - What detail tabs reveal related data?
 - What empty/error/permission states are needed?
-- Which Forge template is closest: ecommerce products/orders/customers/categories/sellers, project projects/members/clients/files/invoices/tasks, dashboard analytics/crm/finance/project?
+- Which AideUI template is closest: ecommerce products/orders/customers/categories/sellers, project projects/members/clients/files/invoices/tasks, dashboard analytics/crm/finance/project?
 - What resource contract will be implemented: list/create/show/edit/delete, or a deliberate subset?
 - Which table state should live in URL?
 - Which mutations need modal, drawer, full page, or inline edit?

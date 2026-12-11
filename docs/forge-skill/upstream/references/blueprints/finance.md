@@ -72,7 +72,7 @@ succeeded -> refunded
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Lists: `FullWidthTable`, `Toolbar`, `StatusBadge`, `Pagination`
 - Invoice detail: `DescriptionItem`, line-item `DataTable`, `Button`, `HistoryGrouped`

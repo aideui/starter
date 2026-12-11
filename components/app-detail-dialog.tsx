@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, DescriptionItem } from "@forge-ui-official/core";
+import { Button, DescriptionItem } from "@aideui/core";
 import { Modal } from "@/components/ui/modal";
 import { siteConfig } from "@/config/site";
 import { APP_AUTH_META, APP_KIND_META, APP_OPEN_META, homePathForApp, modulesLabel, type AppEntry } from "@/config/apps";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, DescriptionItem, StatusBadge } from "@forge-ui-official/core";
+import { Button, DescriptionItem, StatusBadge } from "@aideui/core";
 import { Modal } from "@/components/ui/modal";
 import { siteConfig } from "@/config/site";
 import { useModelsStore } from "@/components/models-store";

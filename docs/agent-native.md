@@ -4,7 +4,7 @@ Coding Agent 是第一开发界面，专注 **Forge 管理后台**：skills 拆�
 
 人怎么把项目跑起来：[`docs/setup.md`](setup.md)。产品范围：[`docs/product.md`](product.md)。合约：[`AGENTS.md`](../AGENTS.md)。
 
-Forge Agent 的运行时、业务适配器、知识来源、数据库迁移与测试协议见 [`docs/ask-ai-harness.md`](ask-ai-harness.md)。跨平台能力先在 Starter 验证，再接入业务适配器；不要把资源规则写进通用 `lib/harness/engine.ts`。
+AideUI Agent 的运行时、业务适配器、知识来源、数据库迁移与测试协议见 [`docs/ask-ai-harness.md`](ask-ai-harness.md)。跨平台能力先在 Starter 验证，再接入业务适配器；不要把资源规则写进通用 `lib/harness/engine.ts`。
 
 ## 核心做法
 
@@ -60,7 +60,7 @@ Forge Agent 的运行时、业务适配器、知识来源、数据库迁移与�
 
 | 路径 | 形态 |
 |------|------|
-| `/accounts` · `/accounts/[id]` | 列表 + 弹窗表单 + **全页详情**（重样板）；页头右侧 Kit Forge Agent |
+| `/accounts` · `/accounts/[id]` | 列表 + 弹窗表单 + **全页详情**（重样板）；页头右侧 Kit AideUI Agent |
 | `/dashboard` | 工作台 |
 | `/settings/apps` | 应用管理（collection）；资料/改密/系统偏好在头像菜单弹窗 |
 | `/ref/` | 布局参考画廊（真路由，开发默认开、默认不进侧栏） |
@@ -90,6 +90,6 @@ Forge Agent 的运行时、业务适配器、知识来源、数据库迁移与�
 
 ## 质量门禁
 
-通用方法与唯一清单见主仓 [forge-skill](https://github.com/forge-ui/forge/tree/main/skills/forge-skill)；本地适配与检查见 `docs/audit-checklist.md`。Starter 保留全站 toast、AppShell、manifest 生成菜单与权限边界。`pnpm check`、完整规范审计、浏览器主路径分别报告；未验不能宣称交付。
+通用方法与唯一清单见主仓 [forge-skill](https://github.com/aideui/aideui/tree/main/skills/aideui-skill)；本地适配与检查见 `docs/audit-checklist.md`。Starter 保留全站 toast、AppShell、manifest 生成菜单与权限边界。`pnpm check`、完整规范审计、浏览器主路径分别报告；未验不能宣称交付。
 
 本仓库胜负手：**Forge-only + 清晰 skill 边界 + 可抄样板**。

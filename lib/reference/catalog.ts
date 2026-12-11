@@ -36,7 +36,7 @@ export const REF_PAGES: RefPageMeta[] = [
     role: "agent",
     summary:
       "对照 /cases/agent：ThinkingTrace、StreamingAnswer、ApprovalCard、ToolChips、AgentTaskRows、ChatInputBar、ContextCards、RecommendationCard、AgentDiffTable、AgentCodeBlock、InsightCards、CommandSearch、AgentFlowchart。",
-    forgeTemplate: "https://www.forgeui.org/cases/agent",
+    forgeTemplate: "https://aideui.com/cases/agent",
     components: [
       "ThinkingTrace",
       "StreamingAnswer",
@@ -59,7 +59,7 @@ export const REF_PAGES: RefPageMeta[] = [
     role: "checklist",
     summary:
       "对照 /cases/checklist：Checklist、ChecklistItem；完成沉底、md/sm、勾选色与 Checkbox 对齐。",
-    forgeTemplate: "https://www.forgeui.org/cases/checklist",
+    forgeTemplate: "https://aideui.com/cases/checklist",
     components: ["Checklist", "ChecklistItem"],
   },
   {
@@ -91,7 +91,7 @@ export const REF_PAGES: RefPageMeta[] = [
     title: "详情 · CRM 人物（多 Tab）",
     role: "person",
     summary: "头图资料条 + 左资料/地址 + 右多 Tab（动态/交易/通话/会议/附件/备注）。John Bushmill 范式。",
-    forgeTemplate: "templates/crm-template/customers/[id] · forgeui.org/.../john-bushmill",
+    forgeTemplate: "templates/crm-template/customers/[id] · aideui.com/.../john-bushmill",
     components: ["Avatar", "TabBar", "DataTable", "HistoryGrouped", "StatusBadge", "Button"],
   },
   {
@@ -123,7 +123,7 @@ export const REF_PAGES: RefPageMeta[] = [
     title: "表单 · 整页（CRM 线索）",
     role: "form-page",
     summary: "双列表单 + 备注 + 顶/底主操作。对齐 leads/new。",
-    forgeTemplate: "templates/crm-template/leads/new · forgeui.org/.../leads/new",
+    forgeTemplate: "templates/crm-template/leads/new · aideui.com/.../leads/new",
     components: ["TextField", "TextArea", "SelectOption", "Button"],
   },
   {
@@ -187,7 +187,7 @@ export const REF_PAGES: RefPageMeta[] = [
     title: "Dashboard · CRM",
     role: "dashboard-crm",
     summary: "高亮 Revenue 卡 + BarChart 双指标 + Meter 转化率 + 线索表 + ActivityCard。",
-    forgeTemplate: "templates/(dashboards)/dashboards/crm · forgeui.org/.../crm",
+    forgeTemplate: "templates/(dashboards)/dashboards/crm · aideui.com/.../crm",
     components: [
       "BarChartStatCard",
       "MeterChart",
@@ -203,7 +203,7 @@ export const REF_PAGES: RefPageMeta[] = [
     title: "Dashboard · Analytics",
     role: "dashboard-analytics",
     summary: "四 ProgressStatCard + 分组柱 + Campaign + MapCard + ChartListItem + 双表 ProgressBadge。",
-    forgeTemplate: "templates/(dashboards)/dashboards/analytics · forgeui.org/.../analytics",
+    forgeTemplate: "templates/(dashboards)/dashboards/analytics · aideui.com/.../analytics",
     components: [
       "ProgressStatCard",
       "MapCard",

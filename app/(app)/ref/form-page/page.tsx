@@ -2,11 +2,11 @@
 
 /**
  * Full-page form — crm-template/leads/new
- * https://www.forgeui.org/templates/crm-template/leads/new
+ * https://aideui.com/templates/crm-template/leads/new
  */
 
 import { useState } from "react";
-import { Button, SelectOption, TextArea, TextField } from "@forge-ui-official/core";
+import { Button, SelectOption, TextArea, TextField } from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { ToastProvider as CoreToastProvider, useToast } from "@forge-ui-official/core";
+import { ToastProvider as CoreToastProvider, useToast } from "@aideui/core";
 import { toast } from "@/lib/toast";
 
 const toneLabels = { success: "操作成功", error: "操作失败", info: "提示" } as const;

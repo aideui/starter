@@ -1,4 +1,4 @@
-import type { ChatInputBarQuickAction, ChatInputBarSendContext, ComposerSource } from "@forge-ui-official/core";
+import type { ChatInputBarQuickAction, ChatInputBarSendContext, ComposerSource } from "@aideui/core";
 
 type ComposerAction = ChatInputBarQuickAction & { instruction: string };
 

@@ -17,7 +17,7 @@ export function getSmtpConfig(): SmtpConfig | null {
   const secure = (process.env.SMTP_SECURE ?? "false").toLowerCase() === "true";
   const user = process.env.SMTP_USER?.trim() ?? "";
   const pass = process.env.SMTP_PASS ?? "";
-  const from = process.env.SMTP_FROM?.trim() || "Forge Starter <noreply@localhost>";
+  const from = process.env.SMTP_FROM?.trim() || "AideUI Starter <noreply@localhost>";
   return { host, port: Number.isFinite(port) ? port : 587, secure, user, pass, from };
 }
 
@@ -47,7 +47,7 @@ export async function sendMail(input: { to: string; subject: string; text: strin
 
 export async function sendPasswordResetEmail(input: { to: string; displayName: string; token: string }) {
   const resetUrl = `${getAppUrl()}/reset-password/?token=${encodeURIComponent(input.token)}`;
-  const subject = "重置你的 Forge Starter 密码";
+  const subject = "重置你的 AideUI Starter 密码";
   const text = [
     `你好 ${input.displayName}，`,
     "",

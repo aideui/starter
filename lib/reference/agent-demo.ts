@@ -16,9 +16,9 @@ import type {
   StreamingSource,
   ToolChipItem,
   ToolDiffChip,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 
-/** 对照 https://www.forgeui.org/cases/agent */
+/** 对照 https://aideui.com/cases/agent */
 
 export const AGENT_TASKS: AgentTask[] = [
   {
@@ -143,8 +143,8 @@ export const AGENT_PROMPT_COMMANDS: ComposerCommand[] = [
 ];
 
 export const AGENT_PROMPT_MODELS: ComposerModel[] = [
-  { id: "fast", label: "Forge Fast" },
-  { id: "think", label: "Forge Think" },
+  { id: "fast", label: "Aide Fast" },
+  { id: "think", label: "Aide Think" },
 ];
 
 export const AGENT_CHUNKS: ContextChunk[] = [

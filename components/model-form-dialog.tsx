@@ -5,7 +5,7 @@ import { notifyAgentPageDone } from "@/lib/agent/fill";
 import { useRef } from "react";
 
 import { useEffect, useMemo, useState } from "react";
-import { SelectOption, TextArea, TextField, Button } from "@forge-ui-official/core";
+import { SelectOption, TextArea, TextField, Button } from "@aideui/core";
 import { Modal } from "@/components/ui/modal";
 import { siteConfig } from "@/config/site";
 import { useModelsStore } from "@/components/models-store";
@@ -259,7 +259,7 @@ export function ModelFormDialog({
             width="100%"
             options={[
               { value: "no", label: "否" },
-              { value: "yes", label: "是（Forge Agent 优先用这条）" },
+              { value: "yes", label: "是（AideUI Agent 优先用这条）" },
             ]}
             value={form.isDefault}
             onChange={(v) => setField("isDefault", v === "yes" ? "yes" : "no")}

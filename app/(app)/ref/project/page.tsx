@@ -12,7 +12,7 @@ import {
   CalendarMinimalisticLinear,
   Pen2Linear,
   UserPlusLinear,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import {
   Avatar,
   AvatarGroup,
@@ -22,7 +22,7 @@ import {
   StatusBadge,
   TabBar,
   TabsContent,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

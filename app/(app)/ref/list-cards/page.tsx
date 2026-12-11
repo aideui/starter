@@ -1,14 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { MagniferLinear } from "@forge-ui-official/core/icons";
+import { MagniferLinear } from "@aideui/core/icons";
 import {
   Button,
   ButtonGroup,
   PlusIcon,
   StatusBadge,
   TextField,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

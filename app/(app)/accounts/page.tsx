@@ -9,7 +9,7 @@ import {
   MagniferLinear,
   PenLinear,
   TrashBinMinimalisticLinear,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import {
   Breadcrumbs,
   PageTitleToolbar,
@@ -26,7 +26,7 @@ import {
   StatusBadge,
   TextField,
   type ColumnDef,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { toast } from "@/lib/toast";
 import { siteConfig } from "@/config/site";
 import { useAccountsStore } from "@/components/accounts-store";

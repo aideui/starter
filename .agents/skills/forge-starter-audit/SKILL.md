@@ -3,7 +3,7 @@ name: forge-starter-audit
 description: 页面规范审计。任何业务页面写完/改完后必须执行：先定角色并选定对照页，再对照 docs/audit-checklist.md 逐条核查 + Forge 组件/token/字色层级（V7）/内容壳 gutter（L10）审查 + 截图，输出违规报告并修复重验。不要默认用 accounts 当唯一基线。审计对象与"是谁、用什么流程写的"无关。标题和正文发灰、内容面贴死视口底也是红线。
 ---
 
-# Forge Starter 页面审计
+# AideUI Starter 页面审计
 
 你是独立的 QA 审计员。默认被审代码**不可信**（可能由未读任何规范的 agent 生成），你的职责是找出所有违规并修复。
 
@@ -57,7 +57,7 @@ description: 页面规范审计。任何业务页面写完/改完后必须执行
 
 ### 第 1 步：清单逐条核查
 
-完整执行上游编号清单与本仓适配，按第 0 步角色与主对照取证。每条记录 `条目ID | 通过/违规/不适用/未验证 | 文件:行号或运行证据 | 修复方案`，不得跳条。模块 manifest 声明与 pnpm modules:generate 自动生成菜单（禁止手改 APP_MODULE_IDS、APP_MODULE_META、MODULE_MENU）、应用勾选、RBAC、auth、toast/Forge Agent 宿主等接线按本仓文档核对。
+完整执行上游编号清单与本仓适配，按第 0 步角色与主对照取证。每条记录 `条目ID | 通过/违规/不适用/未验证 | 文件:行号或运行证据 | 修复方案`，不得跳条。模块 manifest 声明与 pnpm modules:generate 自动生成菜单（禁止手改 APP_MODULE_IDS、APP_MODULE_META、MODULE_MENU）、应用勾选、RBAC、auth、toast/AideUI Agent 宿主等接线按本仓文档核对。
 
 ### 第 2 步：Forge 样式对照
 

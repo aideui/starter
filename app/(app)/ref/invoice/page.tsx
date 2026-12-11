@@ -5,7 +5,7 @@
  * Line items + totals + payment summary rail.
  */
 
-import { CloudDownloadLinear, Pen2Linear } from "@forge-ui-official/core/icons";
+import { CloudDownloadLinear, Pen2Linear } from "@aideui/core/icons";
 import {
   Avatar,
   Button,
@@ -13,7 +13,7 @@ import {
   DataTable,
   StatusBadge,
   type ColumnDef,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";
@@ -88,7 +88,7 @@ export default function RefInvoicePage() {
             </div>
             <div className="rounded-[20px] border border-fg-grey-200 p-5">
               <p className="text-xs font-medium uppercase tracking-fg text-fg-grey-500">Pay From</p>
-              <p className="mt-4 text-sm font-medium text-fg-black">Forge Starter Team</p>
+              <p className="mt-4 text-sm font-medium text-fg-black">AideUI Starter Team</p>
               <p className="mt-1 text-xs font-medium text-fg-grey-500">finance@example.com</p>
             </div>
           </div>

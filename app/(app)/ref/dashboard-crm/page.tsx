@@ -2,7 +2,7 @@
 
 /**
  * CRM dashboard — templates/(dashboards)/dashboards/crm
- * https://www.forgeui.org/templates/dashboards/crm
+ * https://aideui.com/templates/dashboards/crm
  */
 
 import {
@@ -12,7 +12,7 @@ import {
   UsersGroupTwoRoundedBoldDuotone,
   VideocameraRecordLinear,
   WalletBoldDuotone,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import {
   ActivityCard,
   BarChartStatCard,
@@ -27,7 +27,7 @@ import {
   MeterChart,
   StatusBadge,
   type ColumnDef,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

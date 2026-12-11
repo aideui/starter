@@ -3,7 +3,7 @@
 日期：2026-09-28
 状态：待用户评审；本次仅新增计划，尚未开始实施。
 代码基线：`72b24763ac493569a526998d3f4f03566109924e`，实际开发前重新核对 HEAD 和工作区。当前已有 `wrangler.jsonc` 修改及未跟踪 `.env.bak`、`tmp/`，不属于本计划改动范围，不读取其中凭据、不覆盖。
-范围：Forge Starter 的 Next.js / React / Drizzle / Zod / Forge 技术栈。现有 Node.js 与 Cloudflare Workers 运行方式均需兼容。
+范围：AideUI Starter 的 Next.js / React / Drizzle / Zod / Forge 技术栈。现有 Node.js 与 Cloudflare Workers 运行方式均需兼容。
 
 ## 1. 目标与交付边界
 

@@ -2,11 +2,11 @@
 
 /**
  * Chat — micellaneous-template/chat
- * https://www.forgeui.org/templates/micellaneous-template/chat
+ * https://aideui.com/templates/micellaneous-template/chat
  */
 
 import { useState } from "react";
-import { PhoneCallingLinear, VideocameraRecordLinear } from "@forge-ui-official/core/icons";
+import { PhoneCallingLinear, VideocameraRecordLinear } from "@aideui/core/icons";
 import {
   Avatar,
   Button,
@@ -14,8 +14,8 @@ import {
   ChatInputBar,
   ContactItem,
   TextField,
-} from "@forge-ui-official/core";
-import { MagniferLinear } from "@forge-ui-official/core/icons";
+} from "@aideui/core";
+import { MagniferLinear } from "@aideui/core/icons";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

@@ -1,6 +1,6 @@
-# Forge Starter — Agent 合约（必读）
+# AideUI Starter — Agent 合约（必读）
 
-**用 Forge 搭管理后台的脚手架**：Next.js 16 + Tailwind v4 + `@forge-ui-official/core`。  
+**用 Forge 搭管理后台的脚手架**：Next.js 16 + Tailwind v4 + `@aideui/core`。  
 Coding Agent 是第一开发界面：skills 拆开后端与页面，`accounts` 重样板 + `/ref` 画廊保证 UI 不跑偏。
 
 必读：`docs/product.md`、`docs/agent-native.md`、`docs/module-template.md`、`docs/page-roles.md`、`docs/forge-components.md`、`docs/audit-checklist.md`。
@@ -13,11 +13,11 @@ Coding Agent 是第一开发界面：skills 拆开后端与页面，`accounts` �
 
 实施时先读项目内 `docs/forge-skill/README.md` 与锁定的 `docs/forge-skill/upstream/SKILL.md`，再按任务读取其 references；Starter 接线以本文件和本仓 docs 为准。全局安装的 `forge-skill` 仅作发现入口，不得覆盖项目同步副本，即使全局版本更新。副本缺失或版本不匹配时按 README 同步，不回退到全局规则冒充本项目已审计；开发模式提示不代表当前 core 与副本完全兼容。
 
-通用规范唯一正文：[forge-skill](https://github.com/forge-ui/forge/tree/main/skills/forge-skill)。版本同步入口：`docs/forge-skill/README.md`；同步后正文在 `docs/forge-skill/upstream/SKILL.md`，通用清单在 `docs/forge-skill/upstream/references/audit-checklist.md`。副本不可手改，本仓只维护 Starter 适配。
+通用规范唯一正文：[forge-skill](https://github.com/aideui/aideui/tree/main/skills/aideui-skill)。版本同步入口：`docs/forge-skill/README.md`；同步后正文在 `docs/forge-skill/upstream/SKILL.md`，通用清单在 `docs/forge-skill/upstream/references/audit-checklist.md`。副本不可手改，本仓只维护 Starter 适配。
 
 ## Starter 适配规则
 
-3. 图标统一从 `@forge-ui-official/core/icons` 导入（Solar）；侧栏主菜单 `BoldDuotone`、`size={20}`。
+3. 图标统一从 `@aideui/core/icons` 导入（Solar）；侧栏主菜单 `BoldDuotone`、`size={20}`。
 4. 登录后页面在 `AppLayout`（`components/app-shell.tsx`）。右侧内容面顶/右/底 gutter 等距且锁在首屏，溢出在面内滚（L10），不要整页滚掉底边距。  
 6. 认证：用户名或邮箱 + 密码；库 **PostgreSQL only**；邮件 **仅 SMTP**。  
 7. 登录表 `users` ≠ 业务表（如 `admin_accounts`），不要混接。  
@@ -32,7 +32,7 @@ Coding Agent 是第一开发界面：skills 拆开后端与页面，`accounts` �
 19. **语义状态用 Kit `StatusBadge`（默认 soft）**：浅底细边、语义色（绿/黄/红/灰）。禁止 `variant="solid"`、`Label`、手搓 pill、本仓 `StatusText`。分类/角色/标签用 `CellText`，不要彩虹胶囊。一张表最多一列状态胶囊。
 20. **表格详情入口放在名称/标题列的数据上**：点击名称打开所选的全页详情或详情弹窗，支持键盘操作，并保留筛选上下文。不要另设箭头或眼睛图标作为重复的“查看详情”操作。操作列仅放编辑、删除等实际业务动作；没有这些动作就省略整列。`DataTable` 不会自动生成操作列；可选 `CellLink` 带箭头，不作为普通名称详情入口的默认样式。
 
-## Forge UI 组件库（必读）
+## AideUI 组件库（必读）
 
 **选型入口（Starter 内，先看这个）：**
 
@@ -52,7 +52,7 @@ docs/forge-components.md
 
 - Modal：core 0.4.7 已导出 `Modal` / `Drawer`；Starter 既有表单沿用 `components/ui/modal.tsx`，不表示 core 缺能力
 - 操作 Toast：core 已导出 `ToastProvider` / `useToast`；Starter 沿用既有全局宿主 → `lib/toast.ts` + `components/ui/toast-provider.tsx`（已挂 AppShell）
-- **Forge Agent**（原 Forge Agent）：面板用 `@forge-ui-official/agent` 的 `AgentPanel`，运行时用 `@forge-ui-official/agent/harness`。壳层 `AskAiProvider` 保活唯一实例，页头右侧用 `PageTitleActions` / `AskAiEntry`（打开面板的按钮）。选择、确认单、步骤用 `ChoiceCard`、`ConfirmCard`、`RunProgress`；代操作页面时用 `takeOverPage` 显示指针并锁定页面。composer 是面板里的 `ChatInputBar`；回复是几组中文示范问答（`AskAiTranscript`），按问题选用 Agent 组件，不要整页铺 `/cases/agent` 英文死 demo。`onSend` 打 `POST /api/ask-ai`：`modelId` 对应模型管理里启用的条目；没有可用模型再看 `ASK_AI_LLM_*`，都没有用本地规则。已接模型时只调用由模块 manifest 自动登记的工具（`config/modules/<id>.json`）；通用读取复用现有服务，敏感字段递归剔除，专用工具通过 manifest 挂接，按当前用户权限过滤。读立即执行；写入和删除先出确认单，确认后把字段填进页面表单或打开页面上的删除确认，由页面自己的保存逻辑处理，不直接写库。页面保存或删除成功后，同一会话继续原请求里还没做的查询或导出。不读仓库源码，不生成页面。新增模块必须有 manifest；缺声明或知识/读取说明时检查失败。密钥只放服务端，禁止请求体传 `apiKey`。组件对照仍看 `/ref/agent`。历史会话走面板的历史按钮，禁止自研抽屉或全视口层。
+- **AideUI Agent**（原 AideUI Agent）：面板用 `@aideui/agent` 的 `AgentPanel`，运行时用 `@aideui/agent/harness`。壳层 `AskAiProvider` 保活唯一实例，页头右侧用 `PageTitleActions` / `AskAiEntry`（打开面板的按钮）。选择、确认单、步骤用 `ChoiceCard`、`ConfirmCard`、`RunProgress`；代操作页面时用 `takeOverPage` 显示指针并锁定页面。composer 是面板里的 `ChatInputBar`；回复是几组中文示范问答（`AskAiTranscript`），按问题选用 Agent 组件，不要整页铺 `/cases/agent` 英文死 demo。`onSend` 打 `POST /api/ask-ai`：`modelId` 对应模型管理里启用的条目；没有可用模型再看 `ASK_AI_LLM_*`，都没有用本地规则。已接模型时只调用由模块 manifest 自动登记的工具（`config/modules/<id>.json`）；通用读取复用现有服务，敏感字段递归剔除，专用工具通过 manifest 挂接，按当前用户权限过滤。读立即执行；写入和删除先出确认单，确认后把字段填进页面表单或打开页面上的删除确认，由页面自己的保存逻辑处理，不直接写库。页面保存或删除成功后，同一会话继续原请求里还没做的查询或导出。不读仓库源码，不生成页面。新增模块必须有 manifest；缺声明或知识/读取说明时检查失败。密钥只放服务端，禁止请求体传 `apiKey`。组件对照仍看 `/ref/agent`。历史会话走面板的历史按钮，禁止自研抽屉或全视口层。
 - **Checklist**：Kit `Checklist` / `ChecklistItem`（对照 `/ref/checklist`，任务页禁止手搓 Checkbox 行）。core `0.1.18` 起随包导出。  
 - 资源工作台：`WorkspaceSplit` + `FolderNav` + `ResourceCard`（见 `/ref/resource-workspace`）  
 - 时间格式：`lib/format/datetime.ts`（客户端安全，勿塞 next/headers）  
@@ -66,7 +66,7 @@ docs/forge-components.md
 | `forge-starter-new-module` | 新业务数据与接口 | **只** schema + service + API（+ 可选 store） |
 | `forge-starter-new-page` | 列表、详情、看板 UI | **只** 页面 + 菜单；对照样板选型 |
 | `forge-starter-audit` | 页面写完/改完后的规范审计（**必跑**） | 只审计与修复规范违规；不重构业务逻辑 |
-| `hairline-create` | 按业务含义生成自定义交互线稿 | 先独立 HTML 视觉确认，再接入；不默认添加到 Forge Agent；遵循现有 Chrome 复用规则 |
+| `hairline-create` | 按业务含义生成自定义交互线稿 | 先独立 HTML 视觉确认，再接入；不默认添加到 AideUI Agent；遵循现有 Chrome 复用规则 |
 
 路径：`.agents/skills/<name>/SKILL.md`（canonical）。  
 Skills 只维护 **`.agents/skills/`**。
@@ -84,7 +84,7 @@ Skills 只维护 **`.agents/skills/`**。
 默认产品自动合并新增模块；用户自建或显式配置的应用保留原勾选，需要在应用管理勾选。`rbac_menus` 只是目录，不会生成模块。
 
 默认侧栏实际可见 = manifest 派生菜单 ∩ 当前应用勾选 ∩ 登录角色 `{module}:read`。
-显式声明 `access: "authenticated"` 的模块对所有登录用户开放读权限，在内部应用中不受角色读授权与应用勾选限制；菜单、直链、API 和 Forge Agent reader 统一生效。不放开匿名访问、行级隔离或写权限。未声明的模块仍遵循默认交集；无有效读权限时直链由壳层 `replace` 回工作台。
+显式声明 `access: "authenticated"` 的模块对所有登录用户开放读权限，在内部应用中不受角色读授权与应用勾选限制；菜单、直链、API 和 AideUI Agent reader 统一生效。不放开匿名访问、行级隔离或写权限。未声明的模块仍遵循默认交集；无有效读权限时直链由壳层 `replace` 回工作台。
 
 ## 仓库地图
 
@@ -134,8 +134,8 @@ docs/product.md agent-native.md setup.md module-template.md page-roles.md refere
 
 ```css
 @import "tailwindcss";
-@import "@forge-ui-official/core/styles.css";
-@source "../node_modules/@forge-ui-official/core/dist";
+@import "@aideui/core/styles.css";
+@source "../node_modules/@aideui/core/dist";
 ```
 
 ## 提交前

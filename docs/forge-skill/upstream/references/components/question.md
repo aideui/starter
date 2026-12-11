@@ -1,6 +1,6 @@
 # question
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/question.tsx`；core **0.11.6**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/question.tsx`；core **0.14.1**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChoiceAnswer (type)
@@ -143,7 +143,7 @@ export type QuestionProps = {
 ## 选型
 
 - 缺信息、要用户在明确选项里挑 → `Question`（单题点选即提交，多题逐题、可跳过）
-- Forge Agent 运行时的候选选择 → `ChoiceCard`
+- AideUI Agent 运行时的候选选择 → `ChoiceCard`
 
 不要用：
 - 开放问题 → 直接用文字问

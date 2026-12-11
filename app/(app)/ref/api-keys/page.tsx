@@ -6,7 +6,7 @@
  */
 
 import { useMemo, useState } from "react";
-import { CopyLinear, TrashBinTrashLinear } from "@forge-ui-official/core/icons";
+import { CopyLinear, TrashBinTrashLinear } from "@aideui/core/icons";
 import {
   Button,
   CellMuted,
@@ -15,7 +15,7 @@ import {
   StatusBadge,
   TextField,
   type ColumnDef,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { Modal } from "@/components/ui/modal";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";

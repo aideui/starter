@@ -86,7 +86,7 @@ out_of_stock -> active
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Shell: `AppLayout`
 - Workbench: `StatCard`, chart cards, exception `ListGroup`

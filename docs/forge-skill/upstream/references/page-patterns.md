@@ -1,8 +1,8 @@
 # Admin Page Patterns
 
-Use this reference before designing common SaaS admin pages. Pick the page type first, then compose the screen from Forge components instead of hand-rolling UI.
+Use this reference before designing common SaaS admin pages. Pick the page type first, then compose the screen from AideUI components instead of hand-rolling UI.
 
-Think in reusable page blocks, similar to shadcn Blocks: shell, toolbar, data body, feedback state, and confirmation flow. Prefer real Forge cases/templates as the source of truth.
+Think in reusable page blocks, similar to shadcn Blocks: shell, toolbar, data body, feedback state, and confirmation flow. Prefer real AideUI cases/templates as the source of truth.
 
 ## Page Selection Decision Tree
 
@@ -15,7 +15,7 @@ Before composing JSX, choose the page model:
 5. If the user asks for settings, permissions, integrations, notifications, or rules, model grouped configuration with save/reset behavior and danger zones.
 6. If the page mixes multiple intents, give each intent a clear surface: dashboard for insight, list/detail for operations, settings for configuration.
 
-For dashboards, start from the ten Screens in [screens](screens.md); missing primitives require FORGE-GAP. Pick the nearest Forge template after the page model is clear. For example, ecommerce products/orders/customers are good CRUD references; project-template projects/members/files/invoices/tasks are good operational module references; dashboards are good entry pages, not replacements for CRUD flows.
+For dashboards, start from the ten Screens in [screens](screens.md); missing primitives require AIDEUI-GAP. Pick the nearest AideUI template after the page model is clear. For example, ecommerce products/orders/customers are good CRUD references; project-template projects/members/files/invoices/tasks are good operational module references; dashboards are good entry pages, not replacements for CRUD flows.
 
 When a blueprint exists, prefer its module map and state model over inventing generic fields. The page pattern decides the surface; the blueprint decides the business logic.
 
@@ -23,11 +23,11 @@ For system generation, combine patterns instead of picking only one: app shell +
 
 ## Pattern Map
 
-| Page / flow | Structure | Forge components | Source examples |
+| Page / flow | Structure | AideUI components | Source examples |
 |---|---|---|---|
 | Full admin system | domain sidebar + workbench + core modules + supporting settings/audit | `AppLayout`, `StatCard`, `FullWidthTable`, `TabBar`, `ListGroup`, `HistoryGrouped`, `ConfirmationDialog` | project-template overview/projects/tasks/members/files/invoices |
 | App shell / navigation | sidebar + topbar + breadcrumbs + user/team entry | `AppLayout`, `SidebarMenu`, `TopBar`, `PageHeader`, `Breadcrumbs` | `components/layouts-app-layout.md`, dashboard-builder templates |
-| Auth | brand area + form + secondary links + loading/error states | `TextField`, `Button`, `Checkbox`, `StyledLink` | compose from form primitives; no Forge auth template yet |
+| Auth | brand area + form + secondary links + loading/error states | `TextField`, `Button`, `Checkbox`, `StyledLink` | compose from form primitives; no AideUI auth template yet |
 | Dashboard | KPI grid + charts + activity/list/map | `StatCard`, `ProgressStatCard`, `ChartCard`, chart family, `MapCard`, `ActivityCard`, `ListGroup` | `cases/card`, `cases/chart`, `templates/(dashboards)/dashboards/*` |
 | Analytics / reporting | metric summary + trends + dimension filters + detail table | `Toolbar`, `ChartCard`, chart family, `DataTable`, `StatCard`, `ButtonGroup` | analytics, CRM, finance dashboards |
 | List page | `AppLayout` + `Toolbar` + `FullWidthTable`/`DataTable` + pagination/actions | `Toolbar`, `ToolbarSearchInput`, `ToolbarFilterButton`, `ToolbarActions`, `FullWidthTable`, `DataTable`, `StatusBadge`, `Pagination`, `KebabMenu` | `cases/toolbar`, `cases/table`, ecommerce/project templates |
@@ -93,7 +93,7 @@ Self-check:
 - Group navigation by business domain: dashboard, core objects, collaboration, finance, settings.
 - Use `pageHeaderVariant="home"` for dashboards/lists and `pageHeaderVariant="detail"` for detail/edit/invoice/task pages.
 - Use `Breadcrumbs` for nested resources.
-- Forge currently has no auth template source. For login/signup/reset/invite pages, compose the skeleton from `TextField`, `Checkbox`, `Button`, and `StyledLink`.
+- AideUI currently has no auth template source. For login/signup/reset/invite pages, compose the skeleton from `TextField`, `Checkbox`, `Button`, and `StyledLink`.
 - Auth forms should cover loading, validation error, disabled submit, and success redirect states.
 
 ## Dashboard

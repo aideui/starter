@@ -6,7 +6,7 @@ const page = "app/(app)/example/page.tsx";
 const ids = (source, path = page) => inspectSource(source, path).map((finding) => finding.id);
 
 test("V3 accepts Solar currentColor and semantic classes", () => {
-  assert.deepEqual(ids('import { HomeLinear } from "@forge-ui-official/core/icons"; const view = <HomeLinear color="currentColor" className="text-fg-blue-500" />;'), []);
+  assert.deepEqual(ids('import { HomeLinear } from "@aideui/core/icons"; const view = <HomeLinear color="currentColor" className="text-fg-blue-500" />;'), []);
 });
 
 test("V3 rejects legacy icon libraries but ignores comments", () => {
@@ -15,10 +15,10 @@ test("V3 rejects legacy icon libraries but ignores comments", () => {
 });
 
 test("H6 checks actual aliased and namespace JSX, not imports", () => {
-  assert.deepEqual(ids('import { PageHeader } from "@forge-ui-official/core";'), []);
+  assert.deepEqual(ids('import { PageHeader } from "@aideui/core";'), []);
   for (const source of [
-    'import { PageHeader as Heading } from "@forge-ui-official/core"; const view = <Heading />;',
-    'import * as Kit from "@forge-ui-official/core"; const view = <Kit.PageHeader />;',
+    'import { PageHeader as Heading } from "@aideui/core"; const view = <Heading />;',
+    'import * as Kit from "@aideui/core"; const view = <Kit.PageHeader />;',
   ]) {
     const findings = inspectSource(source, page);
     assert.equal(findings[0].id, "H6-pageheader-in-page");
@@ -36,16 +36,16 @@ test("V7 catches all forbidden heading greys and conditional classes", () => {
 });
 
 test("new checks cover private imports, colors and menu icons", () => {
-  assert.ok(ids('import { Button } from "@forge-ui-official/core/dist/button";').includes("C1-legacy-import"));
+  assert.ok(ids('import { Button } from "@aideui/core/dist/button";').includes("C1-legacy-import"));
   assert.ok(ids('<div style={{ color: "#ff0000" }} />').includes("V4-hardcoded-color"));
   assert.ok(ids('<div className="bg-red-500" />').includes("V1-tailwind-default-color"));
   assert.ok(ids('const classes = "bg-red-500"; const view = <div className={classes} />;').includes("V1-tailwind-default-color"));
-  assert.ok(ids('import { HomeLinear } from "@forge-ui-official/core/icons"; const icon = <HomeLinear />;', "config/menu.tsx").includes("M2-menu-icon-variant"));
-  assert.deepEqual(ids('import { HomeBoldDuotone } from "@forge-ui-official/core/icons"; const icon = <HomeBoldDuotone size={20} />;', "config/menu.tsx"), []);
+  assert.ok(ids('import { HomeLinear } from "@aideui/core/icons"; const icon = <HomeLinear />;', "config/menu.tsx").includes("M2-menu-icon-variant"));
+  assert.deepEqual(ids('import { HomeBoldDuotone } from "@aideui/core/icons"; const icon = <HomeBoldDuotone size={20} />;', "config/menu.tsx"), []);
 });
 
 test("soft statuses pass and inline success remains a review warning", () => {
-  assert.deepEqual(ids('import { StatusBadge } from "@forge-ui-official/core"; const view = <StatusBadge />;'), []);
-  assert.ok(ids('import { StatusBadge } from "@forge-ui-official/core"; const view = <StatusBadge variant="solid" />;').includes("V6-status-badge"));
+  assert.deepEqual(ids('import { StatusBadge } from "@aideui/core"; const view = <StatusBadge />;'), []);
+  assert.ok(ids('import { StatusBadge } from "@aideui/core"; const view = <StatusBadge variant="solid" />;').includes("V6-status-badge"));
   assert.ok(ids('<div className="bg-fg-green-50">创建成功</div>').includes("F4-inline-success"));
 });

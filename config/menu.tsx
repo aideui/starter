@@ -1,9 +1,9 @@
 "use client";
 
-import { SettingsBoldDuotone } from "@forge-ui-official/core/icons";
+import { SettingsBoldDuotone } from "@aideui/core/icons";
 import { moduleIcons } from "./module-icons.generated";
 import { MODULES } from "./modules.generated";
-import type { AppLayoutMenuItem, AppLayoutProfile } from "@forge-ui-official/core";
+import type { AppLayoutMenuItem, AppLayoutProfile } from "@aideui/core";
 import {
   APP_MODULE_IDS,
   modulesForApp,

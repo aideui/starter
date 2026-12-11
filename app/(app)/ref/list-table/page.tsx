@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { MagniferLinear, PenLinear, TrashBinMinimalisticLinear } from "@forge-ui-official/core/icons";
+import { MagniferLinear, PenLinear, TrashBinMinimalisticLinear } from "@aideui/core/icons";
 import {
   Button,
   ButtonGroup,
@@ -11,7 +11,7 @@ import {
   StatusBadge,
   TextField,
   type ColumnDef,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { RefChrome } from "@/components/reference/ref-chrome";
 import { siteConfig } from "@/config/site";
 import { REF_PAGES } from "@/lib/reference/catalog";

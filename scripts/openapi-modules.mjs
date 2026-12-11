@@ -268,7 +268,7 @@ function renderRoutes(module) {
 }
 
 function renderPage(module) {
-  return `import { PageTitleToolbar } from "@forge-ui-official/core";\n\nexport default function ModulePage() {\n  return (\n    <div className="space-y-5">\n      <PageTitleToolbar title={${JSON.stringify(module.label)}} />\n      <p className="text-fg-grey-700">${`已接入外部接口 GET ${module.path}（只读，数据在 /api/${module.id}/）。按 forge-starter-new-page 做${pageRoles(module).map(role => role.split("：")[0]).join("、")}页面。`}</p>\n    </div>\n  );\n}\n`;
+  return `import { PageTitleToolbar } from "@aideui/core";\n\nexport default function ModulePage() {\n  return (\n    <div className="space-y-5">\n      <PageTitleToolbar title={${JSON.stringify(module.label)}} />\n      <p className="text-fg-grey-700">${`已接入外部接口 GET ${module.path}（只读，数据在 /api/${module.id}/）。按 forge-starter-new-page 做${pageRoles(module).map(role => role.split("：")[0]).join("、")}页面。`}</p>\n    </div>\n  );\n}\n`;
 }
 
 function renderManifest(module, order) {

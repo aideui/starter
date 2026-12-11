@@ -106,7 +106,7 @@ export const MENU_PRESET_META: Record<
   { label: string; modules: AppModuleId[] }
 > = {
   "accounts-admin": {
-    label: "Forge Starter 基础后台（完整）",
+    label: "AideUI Starter 基础后台（完整）",
     modules: [...APP_MODULE_IDS],
   },
   "dashboard-only": {
@@ -126,7 +126,7 @@ export const MENU_PRESET_META: Record<
 export const DEFAULT_APP_ENTRIES: AppEntry[] = [
   {
     id: "accounts-admin",
-    name: "Forge Starter 基础后台",
+    name: "AideUI Starter 基础后台",
     subtitle: "当前产品",
     kind: "internal",
     href: "/dashboard/",

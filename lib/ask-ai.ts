@@ -3,7 +3,7 @@ import { isChoiceBlock } from "@/lib/agent/intent-policy";
 import { agentFormBlockSchema } from "@/lib/agent/forms";
 import type { PageContext } from "@/lib/semantic/context";
 import { parseAgentNavigation, type AgentNavigation } from "@/lib/agent/navigation";
-import type { AskAiRequest, AskAiResponse, AskAiSessionItem } from "@forge-ui-official/core";
+import type { AskAiRequest, AskAiResponse, AskAiSessionItem } from "@aideui/core";
 import type { AgentBlock, AgentFormFill } from "@/lib/agent/types";
 import { ASK_AI_FALLBACK_SUMMARY, type AskAiAccountSnapshot } from "@/lib/ask-ai-demos";
 import type { AskAiModelOption, AskAiRuntimePublic, AskAiRuntimeSource } from "@/lib/ask-ai-types";
